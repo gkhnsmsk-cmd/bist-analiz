@@ -2,30 +2,22 @@
   "baslangic_butce": 1000000.0,
   "baslangic_tarihi": "2026-09-11",
   "hedef_aylik_yuzde": 10.0,
-  "nakit": 0.0,
+  "nakit": 233857.10241523667,
   "pozisyonlar": [
     {
       "sembol": "DOCO",
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 12577.5,
+      "son_fiyat": 12645.0,
       "en_yuksek": 12925.0
-    },
-    {
-      "sembol": "METRO",
-      "adet": 27392.797080443666,
-      "maliyet": 7.69,
-      "eklenme_tarihi": "2026-10-22T15:55:46.475375",
-      "son_fiyat": 8.6899995803833,
-      "en_yuksek": 9.68
     },
     {
       "sembol": "KRGYO",
       "adet": 61696.512475793505,
       "maliyet": 3.6,
       "eklenme_tarihi": "2026-11-19T16:43:42.285016",
-      "son_fiyat": 3.319999933242798,
+      "son_fiyat": 3.4100000858306885,
       "en_yuksek": 3.61
     },
     {
@@ -33,7 +25,7 @@
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 10.890000343322754,
+      "son_fiyat": 10.84000015258789,
       "en_yuksek": 11.23
     },
     {
@@ -41,11 +33,11 @@
       "adet": 11516.928232166081,
       "maliyet": 15.76,
       "eklenme_tarihi": "2026-11-24T19:01:38.553814",
-      "son_fiyat": 15.710000038146973,
+      "son_fiyat": 15.609999656677246,
       "en_yuksek": 15.76
     }
   ],
-  "son_rebalans_tarihi": "2026-11-27",
+  "son_rebalans_tarihi": "2026-11-30",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
@@ -112,6 +104,10 @@
     "KLSYN": {
       "tarih": "2026-11-20",
       "puan": 70.8
+    },
+    "METRO": {
+      "tarih": "2026-11-30",
+      "puan": 79.5
     }
   }
 }

@@ -603,5 +603,19 @@
     "komisyon": 272.67,
     "puan": 89.1,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.085, MA200 üstünde, Puan 89)"
+  },
+  {
+    "tarih": "2026-11-30",
+    "sembol": "METRO",
+    "yon": "SAT",
+    "adet": 27392.7971,
+    "fiyat": 8.55,
+    "tutar": 234208.42,
+    "komisyon": 351.31,
+    "gerekce": "takip eden stop tetiklendi (fiyat 8.55 < stop 8.63; zirve 9.68)",
+    "puan": 79.5,
+    "tutma_gunu": 39,
+    "stop_cikisi": true,
+    "getiri_yuzde": 11.18
   }
 ]
