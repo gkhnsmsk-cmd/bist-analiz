@@ -1189,5 +1189,30 @@
     "komisyon": 136.08,
     "puan": 56.8,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.129, MA200 üstünde, Puan 57)"
+  },
+  {
+    "tarih": "2026-11-30",
+    "sembol": "METRO",
+    "yon": "SAT",
+    "adet": 12139.4509,
+    "fiyat": 8.55,
+    "tutar": 103792.3,
+    "komisyon": 155.69,
+    "gerekce": "takip eden stop tetiklendi (fiyat 8.55 < stop 8.63; zirve 9.68)",
+    "puan": 62.5,
+    "tutma_gunu": 17,
+    "stop_cikisi": true,
+    "getiri_yuzde": -5.52
+  },
+  {
+    "tarih": "2026-11-30",
+    "sembol": "BAHKM",
+    "yon": "AL",
+    "adet": 468.0288,
+    "fiyat": 221.1,
+    "tutar": 103636.62,
+    "komisyon": 155.45,
+    "puan": 75.0,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.323, MA200 üstünde, Puan 75)"
   }
 ]
