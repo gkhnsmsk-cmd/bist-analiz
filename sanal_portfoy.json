@@ -9,7 +9,7 @@
       "adet": 10339.77916937961,
       "maliyet": 14.45,
       "eklenme_tarihi": "2026-11-20T16:18:36.046716",
-      "son_fiyat": 14.569999694824219,
+      "son_fiyat": 14.359999656677246,
       "en_yuksek": 14.82
     },
     {
@@ -17,7 +17,7 @@
       "adet": 10779.928499100675,
       "maliyet": 13.86,
       "eklenme_tarihi": "2026-11-20T16:18:36.046727",
-      "son_fiyat": 14.380000114440918,
+      "son_fiyat": 14.420000076293945,
       "en_yuksek": 14.42
     },
     {
@@ -25,27 +25,27 @@
       "adet": 2483.6384629948516,
       "maliyet": 33.28,
       "eklenme_tarihi": "2026-11-20T22:35:58.743635",
-      "son_fiyat": 30.979999542236328,
+      "son_fiyat": 32.13999938964844,
       "en_yuksek": 33.4
-    },
-    {
-      "sembol": "AKSA",
-      "adet": 8160.890657589824,
-      "maliyet": 11.1,
-      "eklenme_tarihi": "2026-11-24T19:01:46.379524",
-      "son_fiyat": 10.630000114440918,
-      "en_yuksek": 11.5
     },
     {
       "sembol": "BAHKM",
       "adet": 468.0287724219832,
       "maliyet": 221.1,
       "eklenme_tarihi": "2026-11-30T20:25:04.543415",
-      "son_fiyat": 221.1,
+      "son_fiyat": 208.3000030517578,
       "en_yuksek": 221.1
+    },
+    {
+      "sembol": "KLSYN",
+      "adet": 7023.279583509615,
+      "maliyet": 13.23,
+      "eklenme_tarihi": "2026-12-01T00:03:14.269260",
+      "son_fiyat": 13.23,
+      "en_yuksek": 13.23
     }
   ],
-  "son_rebalans_tarihi": "2026-11-30",
+  "son_rebalans_tarihi": "2026-12-01",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {

@@ -1214,5 +1214,29 @@
     "komisyon": 155.45,
     "puan": 75.0,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.323, MA200 üstünde, Puan 75)"
+  },
+  {
+    "tarih": "2026-12-01",
+    "sembol": "AKSA",
+    "yon": "SAT",
+    "adet": 8160.8907,
+    "fiyat": 11.42,
+    "tutar": 93197.37,
+    "komisyon": 139.8,
+    "puan": 57.0,
+    "tutma_gunu": 7,
+    "gerekce": "takas: KLSYN birikim skoru +0.203, bu pozisyonunki +0.098 (marj: 0.10)",
+    "getiri_yuzde": 2.88
+  },
+  {
+    "tarih": "2026-12-01",
+    "sembol": "KLSYN",
+    "yon": "AL",
+    "adet": 7023.2796,
+    "fiyat": 13.23,
+    "tutar": 93057.58,
+    "komisyon": 139.59,
+    "puan": 50.0,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.203, MA200 üstünde, Puan 50)"
   }
 ]
