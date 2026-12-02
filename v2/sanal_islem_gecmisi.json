@@ -617,5 +617,19 @@
     "tutma_gunu": 39,
     "stop_cikisi": true,
     "getiri_yuzde": 11.18
+  },
+  {
+    "tarih": "2026-12-02",
+    "sembol": "KRGYO",
+    "yon": "SAT",
+    "adet": 61696.5125,
+    "fiyat": 3.34,
+    "tutar": 206066.35,
+    "komisyon": 309.1,
+    "gerekce": "motor puanı satım eşiğinin altına düştü (Puan: 42.5 < 45)",
+    "puan": 42.5,
+    "tutma_gunu": 13,
+    "stop_cikisi": false,
+    "getiri_yuzde": -7.22
   }
 ]
