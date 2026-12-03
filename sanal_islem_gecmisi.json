@@ -1238,5 +1238,29 @@
     "komisyon": 139.59,
     "puan": 50.0,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.203, MA200 üstünde, Puan 50)"
+  },
+  {
+    "tarih": "2026-12-03",
+    "sembol": "KLSYN",
+    "yon": "SAT",
+    "adet": 7023.2796,
+    "fiyat": 13.12,
+    "tutar": 92145.43,
+    "komisyon": 138.22,
+    "puan": 50.0,
+    "tutma_gunu": 2,
+    "gerekce": "takas: RNPOL birikim skoru +0.309, bu pozisyonunki +0.206 (marj: 0.10)",
+    "getiri_yuzde": -0.83
+  },
+  {
+    "tarih": "2026-12-03",
+    "sembol": "RNPOL",
+    "yon": "AL",
+    "adet": 38927.6268,
+    "fiyat": 2.36,
+    "tutar": 92007.21,
+    "komisyon": 138.01,
+    "puan": 61.6,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.309, MA200 üstünde, Puan 62)"
   }
 ]
