@@ -2,31 +2,23 @@
   "baslangic_butce": 1000000.0,
   "baslangic_tarihi": "2026-09-11",
   "hedef_aylik_yuzde": 10.0,
-  "nakit": 439614.3545568832,
+  "nakit": 599919.5151439438,
   "pozisyonlar": [
     {
       "sembol": "DOCO",
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 12910.0,
-      "en_yuksek": 12925.0
+      "son_fiyat": 13040.0,
+      "en_yuksek": 13040.0
     },
     {
       "sembol": "KRPLS",
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 11.239999771118164,
+      "son_fiyat": 10.329999923706055,
       "en_yuksek": 11.56
-    },
-    {
-      "sembol": "AVGYO",
-      "adet": 11516.928232166081,
-      "maliyet": 15.76,
-      "eklenme_tarihi": "2026-11-24T19:01:38.553814",
-      "son_fiyat": 14.649999618530273,
-      "en_yuksek": 15.76
     }
   ],
   "son_rebalans_tarihi": "2026-12-08",

@@ -631,5 +631,19 @@
     "tutma_gunu": 13,
     "stop_cikisi": false,
     "getiri_yuzde": -7.22
+  },
+  {
+    "tarih": "2026-12-08",
+    "sembol": "AVGYO",
+    "yon": "SAT",
+    "adet": 11516.9282,
+    "fiyat": 13.94,
+    "tutar": 160545.98,
+    "komisyon": 240.82,
+    "gerekce": "motor puanı satım eşiğinin altına düştü (Puan: 35.0 < 45)",
+    "puan": 35.0,
+    "tutma_gunu": 14,
+    "stop_cikisi": false,
+    "getiri_yuzde": -11.55
   }
 ]
