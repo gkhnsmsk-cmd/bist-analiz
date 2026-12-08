@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BaşvuruPilot – ATS Uyumlu İş Başvuru Asistanı</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#4f46e5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="BaşvuruPilot"><meta name="claude:search" content="İş başvuru asistanı. CV bilgilerini girersin, iş ilanı metnini yapıştırırsın; ATS uyum skorunu, eksik anahtar kelimeleri, ilana göre uyarlanmış CV'yi ve niyet mektubunu üretir. Kariyer sitelerinde arama bağlantıları, başvuru takip panosu ve form doldurma bookmarklet'i içerir. Benzeri: Jobscan, Teal, Huntr.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;--ac:#4f46e5;--ac2:#eef2ff;--ok:#047857;--okb:#d1fae5;--warn:#b45309;--warnb:#fef3c7;--bad:#dc2626;--badb:#fee2e2;--sh:0 1px 2px rgba(15,23,42,.06),0 6px 18px rgba(15,23,42,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141a2e;--tx:#e5e9f5;--mut:#94a3b8;--bd:#26304a;--ac:#818cf8;--ac2:#1e2347;--ok:#34d399;--okb:#0f2f25;--warn:#fbbf24;--warnb:#33280d;--bad:#f87171;--badb:#3b1620;--sh:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}body{overscroll-behavior-y:none}main>*{animation:fi .2s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.nvm{display:none}.sheet{display:none}
+body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+#side{position:sticky;top:0;height:100vh;background:var(--card);border-right:1px solid var(--bd);padding:18px 12px;display:flex;flex-direction:column;gap:3px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:2px 10px 18px;letter-spacing:-.2px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:grid;place-items:center;color:#fff}.logo svg{width:19px;height:19px}
+.nv{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;border:0;background:none;color:var(--mut);font:inherit;font-weight:500;cursor:pointer;text-align:left;width:100%;position:relative}
+.nv:hover{background:var(--bg);color:var(--tx)}.nv.on{background:var(--ac2);color:var(--ac);font-weight:600}.nv svg{width:18px;height:18px;flex:none}
+.nv .bd{margin-left:auto;background:var(--ac);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;line-height:18px}
+.top{padding:24px 28px 4px;max-width:1264px}.top h1{font-size:23px;margin:0;letter-spacing:-.3px}.top p{margin:3px 0 0;color:var(--mut)}
+main{padding:14px 28px 48px;max-width:1264px}
+svg{display:inline-block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{font-size:16px;margin:0 0 10px;letter-spacing:-.1px}.card h3{font-size:13px;margin:14px 0 6px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:10px;font-weight:500}
+input,textarea,select{width:100%;margin-top:4px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--ac2);border-color:var(--ac)}
+input[type=checkbox]{width:auto;margin:0 6px 0 0;vertical-align:-2px}
+textarea{resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.split{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}.stick{position:sticky;top:14px}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;margin:2px 6px 2px 0}
+button.b:hover{filter:brightness(1.08)}button.b.s{background:var(--ac2);color:var(--ac)}button.b.d{background:transparent;color:var(--bad);border:1px solid var(--bd)}button.b.sm{padding:5px 11px;font-size:12.5px;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.mut{color:var(--mut);font-size:13px}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;margin:2px 4px 2px 0;border:0;font-weight:500}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.no{background:var(--warnb);color:var(--warn);cursor:pointer;font-family:inherit}
+.fc{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer;margin:0 6px 6px 0}.fc.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.tg{display:inline-flex;gap:6px;background:var(--ac2);color:var(--ac);border-radius:999px;padding:3px 11px;font-size:12.5px;margin:0 6px 6px 0;font-weight:500}.tg i{font-style:normal;opacity:.65}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;margin:3px 5px 0 0}.tag.ok{background:var(--okb);color:var(--ok)}.tag.w{background:var(--warnb);color:var(--warn)}
+.job{display:flex;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--bd)}.job:first-of-type{border-top:0}.jb{flex:1;min-width:0}
+.av{width:40px;height:40px;border-radius:11px;color:#fff;font-weight:700;display:grid;place-items:center;flex:none;font-size:16px}
+.gh{font-weight:600;margin-bottom:4px}
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:18px;padding:26px;margin-bottom:14px}.hero h2{margin:0 0 4px;font-size:22px;letter-spacing:-.3px}.hero p{margin:0 0 16px;opacity:.85}
+.qs{display:grid;grid-template-columns:2fr 1fr auto;gap:8px}.qs input{margin:0;background:#fff;color:#0f172a;border:0}.qs .b{background:#fff;color:#4f46e5;margin:0;padding:0 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}.stat b{display:block;font-size:26px;letter-spacing:-.5px}.stat span{color:var(--mut);font-size:12.5px}
+.fun{display:flex;height:12px;border-radius:8px;overflow:hidden;background:var(--bd);margin:6px 0 10px}.fun i{display:block}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mut)}.lg b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+.sc{display:inline-block;min-width:34px;text-align:center;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px}.sc.h{background:var(--okb);color:var(--ok)}.sc.m{background:var(--warnb);color:var(--warn)}.sc.l{background:var(--badb);color:var(--bad)}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,300px);gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.col{background:rgba(100,116,139,.09);border-radius:14px;padding:10px;scroll-snap-align:start;min-width:0;min-height:120px}.col h4{margin:2px 4px 10px;font-size:13px;display:flex;justify-content:space-between;align-items:center}.col h4 span{background:var(--card);border-radius:999px;padding:0 8px;font-size:12px;color:var(--mut)}
+.kc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:var(--sh)}.kc select{margin:8px 0;padding:6px 10px;font-size:13px}.kc details{margin-top:6px}.kc summary{cursor:pointer;color:var(--mut);font-size:12.5px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:-4px 0 14px;flex-wrap:wrap}.tabs button{border:0;background:none;padding:9px 14px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs button.on{color:var(--ac);border-color:var(--ac)}
+.empty{text-align:center;padding:34px 16px;color:var(--mut)}.empty b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
+.chk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}.chk li{font-size:13.5px}.chk .y{color:var(--ok)}.chk .n{color:var(--warn)}
+.item{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.cvbox{background:#fff;color:#111;border:1px solid var(--bd);border-radius:10px;padding:22px;overflow:auto;max-height:620px;box-shadow:inset 0 0 0 4px #f1f5f9}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:99;max-width:90%}.toast.on{opacity:1}
+.hide{display:none!important}#printArea{display:none}
+@media(max-width:980px){.split,.cols{grid-template-columns:1fr}.stick{position:static}}
+@media(max-width:820px){input,textarea,select{font-size:16px}.nv.sec{display:none}.nvm{display:flex}.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:calc(12px + env(safe-area-inset-top)) 14px 10px!important}.top p{display:none}.sheet.on{display:flex;position:fixed;inset:0;z-index:30;background:rgba(15,23,42,.45);align-items:flex-end}.sheet .pn{background:var(--card);width:100%;border-radius:20px 20px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sheet .nv{flex-direction:row;font-size:14px;padding:14px;background:var(--bg);border-radius:12px;gap:10px;justify-content:flex-start}#app{grid-template-columns:1fr}#side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;border-right:0;border-top:1px solid var(--bd);justify-content:space-around;gap:0}.brand{display:none}.nv{flex-direction:column;gap:2px;font-size:10.5px;padding:6px 0;text-align:center;justify-content:center;flex:1;width:auto}.nv .bd{position:absolute;top:2px;right:10px;margin:0}.top{padding:16px 14px 0}.top h1{font-size:20px}main{padding:10px 12px 100px}.stats{grid-template-columns:repeat(2,1fr)}.qs{grid-template-columns:1fr}.qs .b{padding:11px}.g2{grid-template-columns:1fr}.chk{grid-template-columns:1fr}.toast{bottom:90px}}
+@media print{body.printing #app{display:none}body.printing #printArea{display:block}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><nav id="side"></nav><div id="content"><div class="top" id="ttl"></div><main id="main"></main></div></div>
+<div id="printArea"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- yardımcılar ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').replace(/İ/g,'i').toLowerCase().replace(/ı/g,'i');
+const stem=w=>w.length>5?w.slice(0,5):w;
+const WRE=/[a-zçğöşü0-9+#.]+/g;
+const trim=w=>w.replace(/^\.+|\.+$/g,'');
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const list=t=>String(t||'').split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||'Kopyalandı')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?(msg||'Kopyalandı'):'Kopyalama engellendi – metni elle seç')}}
+function download(name,txt,mime){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('İndirme başlatıldı')}catch(e){toast('İndirme engellendi – "Kopyala" kullan')}}
+
+/* ---------- veri ---------- */
+const KEY='basvuruPilot_v1';
+const STAT=['Aday','Hazır','Başvuruldu','Mülakat','Teklif','Red'];
+const QA_DEF='maaş|salary|ücret beklenti = \nbildirim|notice|ne zaman başlayabilir|availability = \nçalışma izni|work permit|authorized to work = \nehliyet|driver = \naskerlik|military = \ntaşın|relocat = \nseyahat|travel = \nmevcut maaş|current salary = ';
+const defSearch=()=>({syn:true,kw:'',must:'',not:'',exc:'',city:'İstanbul',wm:[],jt:[],lvl:[],day:'',easy:false});
+const emptyProfile=()=>({letterBase:'',f:{country:'Türkiye',addr:'',web:'',years:'',qa:QA_DEF},name:'',title:'',email:'',phone:'',city:'',links:'',summary:'',skills:'',exp:[{co:'',role:'',dates:'',bullets:''}],edu:[{school:'',deg:'',dates:''}],certs:'',langs:''});
+let S={profile:emptyProfile(),jobs:[],cur:{title:'',company:'',url:'',jd:'',lang:'tr',tone:'resmi',mode:'base',letter:''},search:defSearch(),saved:[],fillUrl:'',pr:null,plang:'tr',sub:'cv',more:false,pay:null,tab:'home'};
+const SEED={tr:{},en:{}};
+function mkP(x){const p=Object.assign(emptyProfile(),x||{});p.f=Object.assign(emptyProfile().f,(x||{}).f||{});return p}
+function setLang(l){S.plang=l;S.profile=S.pr[l];S.cur.lang=l}
+function normS(r){S=Object.assign(S,r);const old=r.profile;S.pr=r.pr?{tr:mkP(r.pr.tr),en:mkP(r.pr.en)}:{tr:mkP(old),en:mkP()};
+  if(!S.pr.tr.name&&!S.pr.en.name){S.pr.tr=mkP(SEED.tr);S.pr.en=mkP(SEED.en)}
+  S.pay=Object.assign({min:'',tar:'',max:'',cur:'TL',type:'brüt',title:'',region:'Türkiye geneli',offer:''},r.pay||{});S.cur=Object.assign({title:'',company:'',url:'',jd:'',lang:'tr',tone:'resmi',mode:'base',letter:''},r.cur||{});S.search=Object.assign(defSearch(),r.search||{});if(!Array.isArray(S.saved))S.saved=[];setLang(r.plang==='en'?'en':'tr')}
+try{normS(JSON.parse(localStorage.getItem(KEY)||'{}')||{})}catch(e){normS({})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S,function(k,v){return k==='profile'&&this===S?undefined:v}))}catch(e){}}
+function setPath(o,p,v){const k=p.split('.');for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
+let A=null; // son analiz
+
+/* ---------- sözlük ---------- */
+const PROC=['satın alma','satınalma','procurement','purchasing','sourcing','tedarikçi','supplier','vendor','tedarik zinciri','supply chain','teklif toplama','rfq','rfp','rfi','tedarikçi yönetimi','supplier management','vendor management','müzakere','negotiation','sözleşme yönetimi','contract management','maliyet analizi','cost analysis','tasarruf','savings','harcama analizi','spend analysis','e-ihale','tender','teknik şartname','technical specification','yedek parça','spare parts','sap mm','mrp','erp','tco','capex','opex','kpi','tedarikçi performans','supplier performance','pazar araştırması','market research','stratejik satın alma','strategic sourcing','dolaylı satın alma','indirect purchasing','kategori yönetimi','category management','ithalat','import','lojistik','logistics','sipariş','purchase order','mal kabul','envanter','stok','kalite','compliance','uyumluluk','raporlama','reporting','excel','power bi','sql'];
+const SKILLS=[...PROC,'hvac','vrf','vrv','chiller','ahu','klima santrali','fan coil','bms','bina otomasyon','scada','plc','ddc','autocad','revit','bim','navisworks','zwcad','ısı yükü','soğutma yükü','yangın tesisatı','sprinkler','nfpa','mekanik tesisat','sıhhi tesisat','doğalgaz','kazan','pompa','hidrofor','havalandırma','duman tahliye','keşif','metraj','hakediş','şantiye','teklif hazırlama','ashrae','leed','breeam','enerji verimliliği','commissioning','devreye alma','ihale','sözleşme','tasarım','proje yönetimi','project management','pmp','agile','scrum','müşteri ilişkileri','satış','pazarlama','muhasebe','finans','bütçe','raporlama','ms office','excel','power bi','sap','erp','javascript','typescript','python','java','c#','c++','sql','react','node.js','angular','vue','html','css','docker','kubernetes','aws','azure','git','rest api','linux','ingilizce','almanca','iletişim','takım çalışması','liderlik','ekip yönetimi','kalite kontrol','iso 9001','iş sağlığı ve güvenliği','isg','tedarik zinciri','lojistik','satın alma','insan kaynakları','müşteri hizmetleri','veri analizi','otomasyon','teknik şartname','koordinasyon','proje koordinasyonu','mep','elektrik tesisat','aydınlatma','dialux','enerji yönetimi'];
+const SYN=[['satın alma','satınalma','procurement','purchasing','purchase','buyer'],['tedarikçi','supplier','vendor'],['tedarik zinciri','supply chain'],['sözleşme','contract'],['müzakere','negotiation'],['maliyet analizi','cost analysis'],['teklif toplama','rfq','quotation','request for quotation'],['raporlama','reporting'],['sap','erp','sap mm'],['stratejik satın alma','strategic sourcing','sourcing'],['ingilizce','english'],['tasarruf','savings','cost saving'],['tedarikçi performans','supplier performance'],['ihale','tender','e-ihale','e-tendering'],['teknik şartname','technical specification'],['yedek parça','spare parts'],['dolaylı satın alma','indirect purchasing'],['pazar araştırması','market research'],['harcama analizi','spend analysis'],['tedarikçi yönetimi','supplier management','vendor management'],['sözleşme yönetimi','contract management','contract lifecycle'],['iletişim','communication'],['ithalat','import'],['uyumluluk','compliance'],['sipariş','purchase order','order management']].map(g=>g.map(norm));
+const SYNMAP=new Map();SYN.forEach((g,i)=>g.forEach(x=>SYNMAP.set(x,i)));
+const STOP=new Set(('uzmanı uzman uzmanlık specialist yetkilisi yetkili müdürü mühendisi engineer manager senior junior süreçleri süreçlerini süreçlerin kullanımına kullanabilen değerlendirilmesi değerlendirme bilen bilgisine sağlamak yürütmek gerçekleştirmek gerçekleştirilmesi oluşturulması hazırlamak takip etmek konularında deneyimli deneyime sahip yönetmek ve veya ile için icin olan olarak bir bu şu bunun daha çok gibi kadar sahip aranan aday adaylar tercihen tecrübeli deneyimli en az yıl yillik yıllık iş is ilan ilanı pozisyon pozisyonu görev görevler sorumluluklar nitelikler aranılan olmak yapmak yapabilen bilgi bilgisine hakim ilgili üzerinde alanında konusunda şirket firma ekip takım the and for with you your our are will have has from that this who not all can able work working experience years year role team skills strong ability knowledge including such other more their they been must should about into than also').split(' ').map(norm));
+
+/* ---------- ilan analizi ---------- */
+function analyze(jd,title){
+  const f=norm(jd),ft=norm(title),terms=new Map();
+  for(const s of SKILLS){const k=norm(s);const tail=k.length>=5?'':'($|[^a-z0-9çğöşü])';
+    const re=new RegExp('(^|[^a-z0-9çğöşü])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+tail,'g');
+    const n=(f.match(re)||[]).length;if(n)terms.set(k,{k,d:s,w:2+(ft.includes(k)?1:0),n})}
+  const covered=[...terms.keys()].join(' ');
+  const cnt=new Map();
+  for(const m of f.matchAll(WRE)){const w=trim(m[0]);if(w.length<4||/^\d+$/.test(w)||STOP.has(w))continue;const st=stem(w);
+    const o=cnt.get(st)||{n:0,w,d:trim(jd.substr(m.index,m[0].length).toLocaleLowerCase('tr'))};o.n++;cnt.set(st,o)}
+  [...cnt.entries()].filter(([st,o])=>o.n>=2&&!covered.includes(st)).sort((a,b)=>b[1].n-a[1].n).slice(0,14)
+    .forEach(([st,o])=>terms.set(o.w,{k:o.w,d:o.d,w:ft.includes(st)?3:1,n:o.n}));
+  for(const m of ft.matchAll(WRE)){const w=trim(m[0]);if(w.length<4||STOP.has(w)||covered.includes(stem(w)))continue;
+    if(![...terms.keys()].some(k=>stem(k)===stem(w)))terms.set(w,{k:w,d:trim(title.substr(m.index,m[0].length).toLocaleLowerCase('tr')),w:3,n:1})}
+  const seenG=new Map(),arr=[];for(const o of terms.values()){const g=SYNMAP.get(o.k);if(g!=null){if(seenG.has(g)){const f0=seenG.get(g);f0.n+=o.n;f0.w=Math.max(f0.w,o.w);continue}seenG.set(g,o)}arr.push(o)}
+  const tl=arr.sort((a,b)=>b.w-a.w||b.n-a.n).slice(0,30);
+  const ix=cvIndex(S.profile);
+  const matched=tl.filter(o=>has(ix,o.k)),missing=tl.filter(o=>!has(ix,o.k));
+  const tw=tl.reduce((s,o)=>s+o.w,0),mw=matched.reduce((s,o)=>s+o.w,0);
+  const kw=tw?mw/tw*100:0;
+  const p=S.profile,allB=p.exp.flatMap(e=>lines(e.bullets));
+  const checks=[
+    [4,/\S+@\S+\.\S+/.test(p.email),'E-posta var'],[4,p.phone.replace(/\D/g,'').length>=10,'Telefon var'],
+    [4,p.summary.trim().length>=120,'Özet en az ~120 karakter'],
+    [5,p.exp.some(e=>e.co&&lines(e.bullets).length>=2),'En az bir deneyimde 2+ madde'],
+    [3,p.edu.some(e=>e.school),'Eğitim bilgisi var'],[3,list(p.skills).length>=8,'En az 8 yetkinlik listeli'],
+    [2,allB.some(b=>/\d/.test(b)),'Maddelerde ölçülebilir sonuç (rakam) var']];
+  const comp=checks.reduce((s,c)=>s+(c[1]?c[0]:0),0);
+  const ys=[...f.matchAll(/(\d{1,2})\s*\+?\s*(?:yil|yildan|year)/g)].map(m=>+m[1]).filter(n=>n>0&&n<=20);
+  return {terms:tl,matched,missing,kw,comp,checks,req:ys[0]||0,score:Math.round(kw*0.75+comp)};
+}
+function cvPlain(p){return [p.title,p.summary,p.skills,p.certs,p.langs,...p.exp.flatMap(e=>[e.co,e.role,e.bullets]),...p.edu.flatMap(e=>[e.school,e.deg])].join(' \n ')}
+function ixOf(text){const t=norm(text),toks=new Set(),stems=new Set();for(const m of t.matchAll(WRE)){const w=trim(m[0]);toks.add(w);stems.add(stem(w))}return {text:t,toks,stems}}
+function cvIndex(p){return ixOf(cvPlain(p))}
+function has1(ix,k){if(k.includes(' '))return ix.text.includes(k)||k.split(' ').every(w=>ix.stems.has(stem(w)));return ix.toks.has(k)||ix.stems.has(stem(k))||(k.length>=5&&ix.text.includes(k))}
+function has(ix,k){const g=SYNMAP.get(k);return (g!=null?SYN[g]:[k]).some(v=>has1(ix,v))}
+const rel=(t,terms)=>{const ix=ixOf(t);return terms.reduce((s,o)=>s+(has(ix,o.k)?o.w:0),0)};
+
+/* ---------- uyarlanmış CV ---------- */
+const H={tr:{sum:'ÖZET',exp:'İŞ DENEYİMİ',edu:'EĞİTİM',sk:'YETKİNLİKLER',ce:'SERTİFİKALAR',la:'DİLLER'},en:{sum:'SUMMARY',exp:'EXPERIENCE',edu:'EDUCATION',sk:'SKILLS',ce:'CERTIFICATIONS',la:'LANGUAGES'}};
+function tailor(p,a,lang){
+  const T=a?a.terms:[];
+  const sk=list(p.skills).map((s,i)=>({s,i,r:rel(s,T)})).sort((x,y)=>y.r-x.r||x.i-y.i).map(x=>x.s);
+  let summary=p.summary.trim();
+  if(!summary&&a&&a.matched.length){const t3=a.matched.slice(0,3).map(o=>o.d).join(', ');summary=lang==='en'?`${p.title||'Professional'} with experience in ${t3}.`:`${p.title||'Profesyonel'}; ${t3} alanlarında deneyimli.`}
+  return {name:p.name,title:p.title,contact:[p.email,p.phone,p.city,...list(p.links)].filter(Boolean),summary,
+    exp:p.exp.filter(e=>e.co||e.role).map(e=>({...e,b:lines(e.bullets).map((b,i)=>({b,i,r:rel(b,T)})).sort((x,y)=>y.r-x.r||x.i-y.i).map(x=>x.b)})),
+    edu:p.edu.filter(e=>e.school||e.deg),skills:sk,certs:list(p.certs),langs:list(p.langs),h:H[lang]||H.tr};
+}
+const CVCSS='.cv{font-family:Arial,Helvetica,sans-serif;font-size:11pt;line-height:1.35;color:#111}.cv h1{font-size:20pt;margin:0}.cv .t{font-size:12pt;margin:2px 0}.cv .c{font-size:10pt;margin:2px 0 10px}.cv h2{font-size:11pt;border-bottom:1px solid #444;margin:12px 0 5px;padding-bottom:2px}.cv p{margin:2px 0}.cv ul{margin:3px 0 6px 18px;padding:0}.cv .r{font-weight:bold}';
+function cvHTML(m){
+  let h=`<div class="cv"><h1>${esc(m.name)}</h1><div class="t">${esc(m.title)}</div><div class="c">${m.contact.map(esc).join(' | ')}</div>`;
+  if(m.summary)h+=`<h2>${m.h.sum}</h2><p>${esc(m.summary)}</p>`;
+  if(m.exp.length){h+=`<h2>${m.h.exp}</h2>`;m.exp.forEach(e=>{h+=`<p class="r">${esc(e.role)}${e.role&&e.co?' – ':''}${esc(e.co)}${e.dates?' | '+esc(e.dates):''}</p><ul>${e.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`})}
+  if(m.edu.length){h+=`<h2>${m.h.edu}</h2>`;m.edu.forEach(e=>h+=`<p>${esc(e.deg)}${e.deg&&e.school?' – ':''}${esc(e.school)}${e.dates?' | '+esc(e.dates):''}</p>`)}
+  if(m.skills.length)h+=`<h2>${m.h.sk}</h2><p>${m.skills.map(esc).join(', ')}</p>`;
+  if(m.certs.length)h+=`<h2>${m.h.ce}</h2><p>${m.certs.map(esc).join(', ')}</p>`;
+  if(m.langs.length)h+=`<h2>${m.h.la}</h2><p>${m.langs.map(esc).join(', ')}</p>`;
+  return h+'</div>';
+}
+function cvText(m){
+  let t=`${m.name}\n${m.title}\n${m.contact.join(' | ')}\n`;
+  if(m.summary)t+=`\n${m.h.sum}\n${m.summary}\n`;
+  if(m.exp.length){t+=`\n${m.h.exp}\n`;m.exp.forEach(e=>{t+=`${e.role}${e.role&&e.co?' – ':''}${e.co}${e.dates?' | '+e.dates:''}\n`+e.b.map(b=>'- '+b).join('\n')+'\n'})}
+  if(m.edu.length){t+=`\n${m.h.edu}\n`+m.edu.map(e=>`${e.deg}${e.deg&&e.school?' – ':''}${e.school}${e.dates?' | '+e.dates:''}`).join('\n')+'\n'}
+  if(m.skills.length)t+=`\n${m.h.sk}\n${m.skills.join(', ')}\n`;
+  if(m.certs.length)t+=`\n${m.h.ce}\n${m.certs.join(', ')}\n`;
+  if(m.langs.length)t+=`\n${m.h.la}\n${m.langs.join(', ')}\n`;
+  return t;
+}
+
+/* ---------- niyet mektubu ---------- */
+function lc(b,lang){b=b.replace(/[.;\s]+$/,'');return (/^[A-ZÇĞİÖŞÜ]{2,}/.test(b)?b:b.charAt(0).toLocaleLowerCase(lang==='en'?'en':'tr')+b.slice(1))}
+function genLetter(p,a,c){
+  if(c.mode!=='auto'&&p.letterBase&&p.letterBase.trim()){const co0=c.company.trim(),en=c.lang==='en';return p.letterBase.replace(/\{\{pozisyon\}\}/g,c.title.trim()||(en?'Buyer / Procurement Specialist':'Satın Alma Uzmanı')).replace(/\{\{hitap\}\}/g,co0?(en?co0+' Hiring Team':co0+' İnsan Kaynakları Ekibi'):(en?'Hiring Manager':'Yetkili')).replace(/\{\{kurum\}\}/g,co0||(en?'your organization':'kurumunuz'))}
+  const {lang,tone}=c,co=c.company.trim(),job=c.title.trim()||(lang==='en'?'the open position':'ilgili pozisyon');
+  const top=a?a.matched.slice(0,4).map(o=>o.d):[];
+  const tl=top.length<2?top.join(''):top.slice(0,-1).join(', ')+(lang==='en'?' and ':' ve ')+top[top.length-1];
+  const bl=p.exp.flatMap(e=>lines(e.bullets)).map(b=>({b,r:a?rel(b,a.terms):0})).filter(x=>x.r>0).sort((x,y)=>y.r-x.r).slice(0,2).map(x=>lc(x.b,lang));
+  const sig=`${p.name}\n${[p.phone,p.email].filter(Boolean).join(' | ')}`;
+  if(lang==='en'){
+    const hi=tone==='resmi'?`Dear ${co?co+' ':''}Hiring Team,`:`Hello ${co?co+' team':'team'},`;
+    return `${hi}\n\nI am writing to apply for the ${job} position${co?' at '+co:''}. ${p.title?`As a ${p.title}, `:''}${tl?`my experience in ${tl} aligns closely with the requirements of your posting.`:'my background aligns with the requirements of your posting.'}\n\n${bl.length?`In my recent work, I ${bl[0]}${bl[1]?'. I also '+bl[1]:''}.\n\n`:''}I would welcome the chance to contribute${co?' to '+co:''} and to discuss how my experience can support your team.\n\n${tone==='resmi'?'Sincerely,':'Best regards,'}\n${sig}`;
+  }
+  const hi=tone==='resmi'?`Sayın ${co?co+' ':''}İnsan Kaynakları Ekibi,`:`Merhaba ${co?co+' ekibi':'ekip'},`;
+  return `${hi}\n\n${job} pozisyonuna yönelik ilanınızı ilgiyle inceledim. ${p.title?`${p.title} olarak `:''}${tl?`${tl} alanlarındaki tecrübemin, ilanda aranan niteliklerle güçlü biçimde örtüştüğünü düşünüyorum.`:'mesleki birikimimin ilanda aranan niteliklerle örtüştüğünü düşünüyorum.'}\n\n${bl.length?`Öne çıkan çalışmalarımdan biri: ${bl[0]}.${bl[1]?' Ayrıca '+bl[1]+'.':''}\n\n`:''}${co?co+' bünyesinde':'Ekibinizde'} bilgi ve deneyimimle katkı sağlamayı ve birlikte gelişmeyi isterim. Görüşme fırsatı bulursam deneyimlerimi ayrıntılı paylaşmaktan memnuniyet duyarım.\n\n${tone==='resmi'?'Saygılarımla,':'Teşekkürler,'}\n${sig}`;
+}
+
+/* ---------- arama linkleri ---------- */
+const WM={onsite:1,remote:2,hybrid:3},JT={full:'F',part:'P',contract:'C',temp:'T',intern:'I'},JTI={full:'fulltime',part:'parttime',contract:'contract',temp:'temporary',intern:'internship'},LV={intern:1,junior:2,mid:3,senior:4,manager:5,exec:6};
+const OPT={wm:[['onsite','Ofisten'],['hybrid','Hibrit'],['remote','Uzaktan']],jt:[['full','Tam zamanlı'],['part','Yarı zamanlı'],['contract','Sözleşmeli'],['temp','Geçici'],['intern','Staj']],lvl:[['intern','Staj'],['junior','Yeni mezun / Junior'],['mid','Orta (3-5 yıl)'],['senior','Kıdemli'],['manager','Yönetici'],['exec','Direktör+']]};
+const ALT={'satın alma uzmanı':['satınalma uzmanı','procurement specialist','buyer'],'satınalma uzmanı':['satın alma uzmanı'],'satın alma':['satınalma','procurement'],'satınalma':['satın alma'],'teknik satın alma':['teknik satınalma','technical procurement'],'tedarik zinciri':['supply chain'],'mühendis':['engineer'],'muhasebe':['accounting']};
+function expand(a,on){if(!on)return a;const out=[...a],lo=x=>x.toLocaleLowerCase('tr');a.forEach(t=>(ALT[lo(t)]||[]).forEach(x=>{if(!out.some(o=>lo(o)===x))out.push(x)}));return out.slice(0,8)}
+function buildQ(s){const q=x=>/\s/.test(x)?`"${x}"`:x,any=expand(list(s.kw),s.syn),must=list(s.must),not=[...list(s.not),...list(s.exc)];
+  const base=[any.length>1?'('+any.map(q).join(' OR ')+')':(any[0]?q(any[0]):''),...must.map(q)].filter(Boolean);
+  return {base,not,li:[...base,...not.map(x=>'NOT '+q(x))].join(' '),g:[...base,...not.map(x=>'-'+q(x))].join(' ')}}
+function searchLinks(s){
+  const B=buildQ(s),city=s.city||'',L=encodeURIComponent,g=(x,tbs)=>'https://www.google.com/search?q='+L(x)+(tbs&&s.day?'&tbs=qdr:'+s.day:'');
+  const act=[];if(B.base.length)act.push('kelime');if(B.not.length)act.push('hariç tut');if(city)act.push('konum');if(s.wm.length)act.push('çalışma modeli');if(s.jt.length)act.push('tür');if(s.lvl.length)act.push('kıdem');if(s.day)act.push('tarih');if(s.easy)act.push('kolay başvuru');
+  const mk=(n,u,ok,hint)=>({n,u,ok:act.filter(a=>ok.includes(a)),manual:act.filter(a=>!ok.includes(a)),hint:hint||''});
+  const G4=['kelime','hariç tut','konum','tarih'];
+  const li=`https://www.linkedin.com/jobs/search/?keywords=${L(B.li)}&location=${L(city)}&sortBy=DD`+(s.day?'&f_TPR='+{d:'r86400',w:'r604800',m:'r2592000'}[s.day]:'')+(s.wm.length?'&f_WT='+s.wm.map(v=>WM[v]).join(','):'')+(s.jt.length?'&f_JT='+s.jt.map(v=>JT[v]).join(','):'')+(s.lvl.length?'&f_E='+s.lvl.map(v=>LV[v]).join(','):'')+(s.easy?'&f_AL=true':'');
+  const ind=`https://tr.indeed.com/jobs?q=${L(B.g)}&l=${L(city)}&sort=date`+(s.day?'&fromage='+{d:1,w:7,m:14}[s.day]:'')+(s.jt.length?'&jt='+JTI[s.jt[0]]:'');
+  const kn=`https://www.kariyer.net/is-ilanlari?kw=${L(list(s.kw)[0]||list(s.must)[0]||'')}`;
+  const site=d=>g(`site:${d} ${B.g} ${city}`,1);
+  const ats='site:greenhouse.io OR site:lever.co OR site:myworkdayjobs.com OR site:smartrecruiters.com OR site:jobs.ashbyhq.com OR site:teamtailor.com OR site:workable.com OR site:recruitee.com OR site:bamboohr.com OR site:personio.com OR site:icims.com';
+  return [
+   {t:'İş sitelerinde',items:[
+    mk('LinkedIn',li,act,'Tüm filtreler doğrudan uygulanır'),
+    mk('Indeed TR',ind,['kelime','hariç tut','konum','tarih','tür'],s.jt.length>1?'Tür: sadece ilk seçim':'Tarih 30g → 14g'),
+    mk('Google İş İlanları',g(`${B.g} ${city} iş ilanı${s.wm.includes('remote')?' uzaktan':''}`)+'&ibp=htl;jobs',['kelime','hariç tut','konum'],'Birçok siteyi birden tarar; filtreleri sayfada seç'),
+    mk('Kariyer.net',kn,['kelime'],'Sadece ilk kelime; diğerlerini sitede seç'),
+    mk('Eleman.net',site('eleman.net'),G4,'Google üzerinden'),mk('Yenibiriş',site('yenibiris.com'),G4,'Google üzerinden'),mk('Secretcv',site('secretcv.com'),G4,'Google üzerinden'),mk('Glassdoor',site('glassdoor.com'),G4,'Google üzerinden')]},
+   {t:'Şirketlerin kendi başvuru sayfaları (Doldur sekmesiyle kolay)',items:[
+    mk('Tüm başvuru sistemleri',g(`(${ats}) ${B.g} ${city}`,1),G4,'Greenhouse, Lever, Workday, SmartRecruiters...'),
+    mk('Şirket kariyer sayfaları',g(`(inurl:careers OR inurl:kariyer OR inurl:jobs OR inurl:is-ilanlari) ${B.g} ${city}`,1),G4,'Şirketin kendi sitesindeki ilanlar'),
+    mk('Workday',site('myworkdayjobs.com'),G4),mk('Greenhouse',site('greenhouse.io'),G4),mk('Lever',site('lever.co'),G4),mk('SmartRecruiters',site('smartrecruiters.com'),G4)]}];
+}
+
+/* ---------- bookmarklet'ler ---------- */
+function captureBM(){return "javascript:(()=>{const d={u:location.href,t:document.title,d:(getSelection().toString()||document.body.innerText).slice(0,15000)};navigator.clipboard.writeText('BP:'+JSON.stringify(d)).then(()=>alert('BaşvuruPilot: ilan kopyalandı'),()=>prompt('Elle kopyala:','BP:'+JSON.stringify(d)))})()"}
+function bpInject(D){
+ if(window.__bp){window.__bp.run();return;}
+ var N=function(s){return String(s||'').replace(/İ/g,'i').toLowerCase().replace(/ı/g,'i')};
+ var docs=function(){var r=[document];document.querySelectorAll('iframe').forEach(function(f){try{if(f.contentDocument)r.push(f.contentDocument)}catch(e){}});return r};
+ var deep=function(root,out){root.querySelectorAll('*').forEach(function(n){if(n.shadowRoot)deep(n.shadowRoot,out)});root.querySelectorAll('input,textarea,select').forEach(function(n){out.push(n)});return out};
+ var txt=function(x){return x?(x.innerText||x.textContent||''):''};
+ var lab=function(e){var t=[e.name,e.id,e.placeholder,e.getAttribute('aria-label'),e.autocomplete,e.getAttribute('data-automation-id')];
+  if(e.labels)for(var i=0;i<e.labels.length;i++)t.push(txt(e.labels[i]));
+  var lb=e.getAttribute('aria-labelledby');if(lb)lb.split(' ').forEach(function(id){t.push(txt(e.ownerDocument.getElementById(id)))});
+  if(e.type==='radio'){var g=e.closest('fieldset,[role=radiogroup],[role=group]');if(g)t.push(txt(g.querySelector('legend')||g).slice(0,200))}
+  else{var p=e.closest('label,div');if(p&&txt(p).length<100)t.push(txt(p))}
+  return N(t.filter(Boolean).join(' | '))};
+ var fire=function(e){['input','change','blur'].forEach(function(n){e.dispatchEvent(new Event(n,{bubbles:true}))})};
+ var setV=function(e,v){var W=e.ownerDocument.defaultView;var proto=e.tagName==='TEXTAREA'?W.HTMLTextAreaElement.prototype:W.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(e,v);fire(e)};
+ var yes=/^(evet|yes|true)$/,no=/^(hayir|no|false)$/;
+ var pick=function(e,ans){var a=N(ans),best=null;for(var i=0;i<e.options.length;i++){var o=e.options[i],t=N(o.text);if(!t||/^(sec|select|--|lutfen)/.test(t))continue;if(t===a||(yes.test(a)&&yes.test(t))||(no.test(a)&&no.test(t))){best=o;break}if(!best&&(t.indexOf(a)>-1||(t.length>2&&a.indexOf(t)>-1)))best=o}
+  if(best){e.value=best.value;fire(e);return true}return false};
+ var R=[[/ad.?soyad|full.?name|tam ad|your name|^name\b/,'full'],[/e-?posta|e-?mail|mail/,'email'],[/telefon|phone|gsm|cep|mobil|\btel\b/,'tel'],[/linkedin/,'link'],[/website|web.?site|portfolio|portfolyo|github|personal url/,'web'],[/soyad|last.?name|surname|family.?name/,'last'],[/first.?name|given.?name|adiniz|\bad\b|\bisim\b/,'first'],[/posta kodu|zip|postal/,'zip'],[/şehir|city|\bil\b|town/,'city'],[/ülke|country/,'country'],[/adres|address|street/,'addr'],[/ünvan|job.?title|headline|current (title|position)/,'title']];
+ var COV=/cover|ön yazı|on yazi|niyet|motivasyon|mektup|why do you|tell us|additional information|neden/;
+ var P=document.createElement('div'),info=document.createElement('span'),auto=null,obs=null;
+ var key=function(s){for(var i=0;i<R.length;i++)if(R[i][0].test(s)&&D.f[R[i][1]])return D.f[R[i][1]];return null};
+ var qa=function(s){for(var i=0;i<D.qa.length;i++)if(new RegExp(D.qa[i][0]).test(s))return D.qa[i][1];return null};
+ var run=function(){var n=0,need=0;
+  docs().forEach(function(d){var done={};deep(d,[]).forEach(function(e){var ty=(e.type||'').toLowerCase();
+   if(e.disabled||e.readOnly||['hidden','password','file','submit','button','image','reset','checkbox'].indexOf(ty)>-1)return;
+   if(ty!=='radio'&&e.offsetParent===null)return;
+   if(ty==='radio'){if(!e.name||done[e.name])return;done[e.name]=1;var grp=[].slice.call(e.ownerDocument.querySelectorAll('input[type=radio]')).filter(function(r){return r.name===e.name});if(grp.some(function(r){return r.checked}))return;
+    var a=qa(lab(e));if(!a)return;var na=N(a);for(var i=0;i<grp.length;i++){var ot=N(grp[i].labels&&grp[i].labels[0]?txt(grp[i].labels[0]):grp[i].value);if(ot===na||(yes.test(na)&&yes.test(ot))||(no.test(na)&&no.test(ot))||ot.indexOf(na)>-1){grp[i].click();n++;break}}return}
+   var s=lab(e),ok=false;
+   if(e.tagName==='SELECT'){if(e.value&&e.selectedIndex>0)return;var v=key(s)||qa(s);if(v&&pick(e,v)){ok=true}}
+   else{if(e.value)return;var v=null;if(COV.test(s)&&e.tagName==='TEXTAREA')v=window.__bpLetter||null;if(!v)v=key(s)||qa(s);if(v){setV(e,v);ok=true}}
+   if(ok){n++;e.style.outline='2px solid #2aa552'}
+   else if((e.required||e.getAttribute('aria-required')==='true')&&!e.value){need++;e.style.outline='2px solid #f0a000'}})});
+  info.textContent=n+' alan doldu'+(need?', '+need+' zorunlu boş (turuncu)':'')};
+ var btn=function(t,f,title){var b=document.createElement('button');b.textContent=t;b.title=title||'';b.style.cssText='margin:3px 4px 0 0;padding:5px 9px;border:0;border-radius:6px;background:#0f5fd7;color:#fff;font:13px system-ui;cursor:pointer';b.onclick=f;P.appendChild(b);return b};
+ P.style.cssText='position:fixed;right:12px;bottom:12px;z-index:2147483647;background:#fff;color:#111;border:2px solid #0f5fd7;border-radius:10px;padding:8px;font:13px system-ui;box-shadow:0 4px 18px rgba(0,0,0,.3);max-width:260px';
+ var h=document.createElement('b');h.textContent='BaşvuruPilot ';P.appendChild(h);P.appendChild(info);P.appendChild(document.createElement('br'));
+ btn('Doldur',run,'Görünen alanları doldur (her adımda tekrar bas)');
+ btn('Mektup',function(){var go=function(t){window.__bpLetter=t;run()};if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(go,function(){go(prompt('Mektubu yapıştır:')||'')});else go(prompt('Mektubu yapıştır:')||'')},'Panodaki niyet mektubunu ilgili alana yaz');
+ var ab=btn('Oto: kapalı',function(){if(auto){obs.disconnect();auto=null;ab.textContent='Oto: kapalı'}else{var tm;obs=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(run,700)});obs.observe(document.body,{childList:true,subtree:true});auto=1;ab.textContent='Oto: açık';run()}},'Yeni adım/alan açılınca otomatik doldur');
+ btn('✕',function(){if(obs)obs.disconnect();P.remove();window.__bp=null},'Kapat');
+ document.body.appendChild(P);window.__bp={run:run};run();
+}
+function parseQA(t,years){const out=[];lines(t).forEach(l=>{const i=l.indexOf('=');if(i<1)return;const a=l.slice(i+1).trim();if(!a)return;out.push([l.slice(0,i).split('|').map(k=>norm(k.trim())).filter(Boolean).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),a])});
+  if(years)out.push(['yil.*deneyim|years of experience|deneyim.*yil|experience.*years',years]);return out.filter(x=>x[0])}
+function fillBM(){const p=S.pr.tr.name?S.pr.tr:S.profile,f=p.f,parts=p.name.trim().split(/\s+/),lk=list(p.links);
+  const D={f:{email:p.email,tel:p.phone,first:parts.slice(0,-1).join(' ')||p.name,last:parts.length>1?parts[parts.length-1]:'',full:p.name,city:p.city,country:f.country,addr:f.addr,link:lk.find(x=>/linkedin/i.test(x))||'',web:f.web||lk.find(x=>!/linkedin/i.test(x))||'',title:p.title},qa:parseQA(f.qa,f.years)};
+  const src=bpInject.toString().replace(/\s*\n\s*/g,' ');return 'javascript:('+src+')('+JSON.stringify(D).replace(/%/g,'\\u0025')+')'}
+const ATS=[[/greenhouse\.io/,'Greenhouse','Tek sayfa, hesap gerekmez. CV yüklenince bazı alanlar dolar; kalanlar için Doldur.'],[/lever\.co/,'Lever','Tek sayfa, hesap yok. Doldur + CV yükle yeterli.'],[/myworkdayjobs|workday/,'Workday','Hesap + e-posta doğrulaması gerekir, çok adımlı. "Oto" modunu aç; her adımda alanlar dolar.'],[/smartrecruiters/,'SmartRecruiters','Çoğunlukla hesapsız, çok adımlı. Oto modu işe yarar.'],[/ashbyhq/,'Ashby','Tek sayfa, hesap yok.'],[/teamtailor/,'Teamtailor','Tek sayfa; Doldur yeterli.'],[/workable/,'Workable','Tek sayfa; Doldur yeterli.'],[/recruitee|bamboohr|personio/,'Recruitee / BambooHR / Personio','Tek sayfa form; Doldur yeterli.'],[/icims|taleo|oraclecloud|successfactors/,'Kurumsal ATS (iCIMS/Taleo/SAP)','Hesap açma ve uzun formlar. Oto modu + şifre yöneticisi önerilir.'],[/kariyer\.net/,'Kariyer.net','Giriş yapınca profilinle tek tık başvuru. Profili güncel tut.'],[/linkedin\.com/,'LinkedIn','Easy Apply: LinkedIn profilin kullanılır; CV ve soruları hazır tut.'],[/indeed\./,'Indeed','Indeed profilin kullanılır; ilan şirket sitesine yönlendirebilir.'],[/eleman\.net|yenibiris|secretcv/,'Türk ilan sitesi','Site profiliyle başvuru; şirket sitesine yönlenirse Doldur kullan.']];
+function detectATS(u){const x=ATS.find(a=>a[0].test(u||''));return x?[x[1],x[2]]:['Şirket sitesi','Standart form. Doldur + gerekirse Oto modu.']}
+
+/* ---------- ekranlar ---------- */
+const IC={pay:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',cv:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',job:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',fill:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',track:'<path d="M3 3h7v18H3zM14 3h7v10h-7z"/>',tools:'<circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const TABS=[['home','Panel','Panel','Başvuru sürecine genel bakış'],['cv','CV','Profil ve CV','Bilgilerini bir kez gir, her ilana uyarlansın'],['job','İlan','İlan analizi','ATS skoru, uyarlanmış CV ve niyet mektubu'],['search','Ara','İş ara','Detaylı filtreler ve şirket başvuru sayfaları'],['fill','Doldur','Başvuru formu','Şirket sitelerindeki formları hızlıca doldur'],['track','Takip','Başvuru takibi','Aşamaları izle'],['pay','Maaş','Maaş araçları','Beklentini belirle, teklifi değerlendir'],['tools','Araçlar','Araçlar','Yer imleri ve yedekleme']];
+function renderNav(){const SEC=['cv','fill','pay','tools'],b=(k,l,x)=>`<button class="nv ${S.tab===k?'on':''} ${x||''}" data-act="tab" data-k="${k}">${ic(k)}<span>${l}</span>${k==='track'&&S.jobs.length?`<em class="bd" style="font-style:normal">${S.jobs.length}</em>`:''}</button>`;
+  $('#side').innerHTML=`<div class="brand"><div class="logo">${ic('brief')}</div>BaşvuruPilot</div>`+TABS.map(([k,l])=>b(k,l,SEC.includes(k)?'sec':'')).join('')+`<button class="nv nvm ${SEC.includes(S.tab)?'on':''}" data-act="more">${ic('more')}<span>Daha fazla</span></button><div class="sheet ${S.more?'on':''}" data-act="more"><div class="pn">${TABS.filter(t=>SEC.includes(t[0])).map(t=>b(t[0],t[1])).join('')}</div></div>`}
+const F=(l,k,v,ph,t)=>`<label>${l}<input data-k="${k}" type="${t||'text'}" value="${esc(v)}" placeholder="${esc(ph||'')}"></label>`;
+const TA=(l,k,v,r,ph)=>`<label>${l}<textarea data-k="${k}" rows="${r}" placeholder="${esc(ph||'')}">${esc(v)}</textarea></label>`;
+
+function viewCV(){const p=S.profile;
+  return `<div class="card"><div class="row"><b>Profil dili:</b><button class="b ${S.plang==='tr'?'':'s'}" data-act="plang" data-l="tr">Türkçe</button><button class="b ${S.plang==='en'?'':'s'}" data-act="plang" data-l="en">English</button></div><p class="mut">İki dil ayrı kaydedilir. İlan analizinde ilanın diline göre otomatik seçilir.</p></div><div class="card"><h2>Kişisel bilgiler</h2><div class="g2">${F('Ad Soyad','profile.name',p.name)}${F('Ünvan / hedef pozisyon','profile.title',p.title,'Hedef pozisyon')}${F('E-posta','profile.email',p.email,'','email')}${F('Telefon','profile.phone',p.phone,'+90 5xx xxx xx xx')}${F('Şehir','profile.city',p.city)}${F('Bağlantılar (virgülle)','profile.links',p.links,'linkedin.com/in/...')}</div>
+  ${TA('Özet (3-4 cümle)','profile.summary',p.summary,4,'Deneyim yılı, uzmanlık alanı, öne çıkan başarı')}
+  ${TA('Yetkinlikler (virgülle)','profile.skills',p.skills,3,'Excel, iletişim, raporlama ...')}</div>
+  <div class="card"><h2>İş deneyimi</h2>${p.exp.map((e,i)=>`<div class="item"><div class="g2">${F('Şirket',`profile.exp.${i}.co`,e.co)}${F('Pozisyon',`profile.exp.${i}.role`,e.role)}</div>${F('Tarih',`profile.exp.${i}.dates`,e.dates,'03.2021 – Devam')}${TA('Maddeler (her satır bir madde, rakamla yaz)',`profile.exp.${i}.bullets`,e.bullets,5,'Aylık 40 müşteri talebini yönettim ve çözüm süresini kısalttım')}<button class="b d" data-act="delExp" data-i="${i}">Sil</button></div>`).join('')}<button class="b s" data-act="addExp">+ Deneyim ekle</button></div>
+  <div class="card"><h2>Eğitim</h2>${p.edu.map((e,i)=>`<div class="item"><div class="g2">${F('Okul',`profile.edu.${i}.school`,e.school)}${F('Bölüm / derece',`profile.edu.${i}.deg`,e.deg)}</div>${F('Tarih',`profile.edu.${i}.dates`,e.dates)}<button class="b d" data-act="delEdu" data-i="${i}">Sil</button></div>`).join('')}<button class="b s" data-act="addEdu">+ Eğitim ekle</button></div>
+  <div class="card"><h2>Diğer</h2>${TA('Sertifikalar (virgülle)','profile.certs',p.certs,2)}${TA('Diller (virgülle)','profile.langs',p.langs,2,'İngilizce – Advanced')}${TA('Niyet mektubu şablonu (isteğe bağlı)','profile.letterBase',p.letterBase,10,'Yer tutucular: {{hitap}}, {{kurum}}, {{pozisyon}}')}<p class="mut">Her şey bu tarayıcıda saklanır. Yedek için Araçlar sekmesi.</p><button class="b" data-act="tab" data-k="job">İlan analizine geç →</button></div>`}
+
+const SC=n=>n>=75?'h':n>=50?'m':'l';
+const gauge=(n,col)=>`<svg viewBox="0 0 100 100" width="112" height="112"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--bd)" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(2.639*n).toFixed(1)} 264" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="27" font-weight="700" fill="currentColor">${n}</text></svg>`;
+const STC={Aday:'#94a3b8',Hazır:'#6366f1',Başvuruldu:'#0ea5e9',Mülakat:'#f59e0b',Teklif:'#10b981',Red:'#ef4444'};
+
+function viewHome(){
+  const p=S.profile,nm=(S.pr.tr.name||p.name||'').split(' ')[0],hello=nm?`Merhaba ${nm.charAt(0)+nm.slice(1).toLocaleLowerCase('tr')}`:'Merhaba';
+  const J=S.jobs,cnt=x=>J.filter(j=>j.status===x).length,avg=J.length?Math.round(J.reduce((a,j)=>a+j.score,0)/J.length):0;
+  const fl=[p.name,p.title,p.email,p.phone,p.summary.length>=120,list(p.skills).length>=8,p.exp.some(e=>lines(e.bullets).length>=2),p.edu.some(e=>e.school),p.langs,p.letterBase],pc=Math.round(fl.filter(Boolean).length/fl.length*100);
+  const tot=J.length||1;
+  const steps=[[pc>=80,'Profilini tamamla','cv'],[J.length>0,'İlk ilanı analiz et ve takibe ekle','job'],[S.saved.length>0,'Bir aramayı kaydet','search'],[false,'Form doldurucuyu yer imine ekle','fill']];
+  return `<div class="hero"><h2>${hello}, bugün hangi pozisyona başvuruyoruz?</h2><p>Ara, ilanı analiz et, CV ve mektubu uyarla, başvuruyu takip et.</p><div class="qs"><input data-k="search.kw" value="${esc(S.search.kw)}" placeholder="Pozisyon veya anahtar kelime (örn. satın alma uzmanı)"><input data-k="search.city" value="${esc(S.search.city)}" placeholder="Şehir"><button class="b" data-act="qs">İş ara</button></div></div>
+  <div class="stats"><div class="stat"><b>${J.length}</b><span>Kayıtlı ilan</span></div><div class="stat"><b>${cnt('Başvuruldu')}</b><span>Başvuruldu</span></div><div class="stat"><b>${cnt('Mülakat')}</b><span>Mülakat</span></div><div class="stat"><b>${J.length?avg:'–'}</b><span>Ortalama ATS skoru</span></div></div>
+  <div class="cols"><div><div class="card"><h2>Başvuru hattı</h2><div class="fun">${STAT.map(x=>cnt(x)?`<i style="width:${cnt(x)/tot*100}%;background:${STC[x]}"></i>`:'').join('')}</div><div class="lg">${STAT.map(x=>`<span><b style="background:${STC[x]}"></b>${x} ${cnt(x)}</span>`).join('')}</div></div>
+  <div class="card"><h2>Son eklenen ilanlar</h2>${J.slice(0,5).map(j=>`<div class="job"><div class="av" style="background:${STC[j.status]}">${esc((j.company||j.title||'?').charAt(0).toUpperCase())}</div><div class="jb"><b>${esc(j.title||'(başlıksız)')}</b><div class="mut">${esc(j.company)} · ${j.status}</div></div><span class="sc ${SC(j.score)}">${j.score}</span></div>`).join('')||`<div class="empty"><b>Henüz ilan yok</b>Bir ilanı analiz edip takibe ekle.<br><button class="b" style="margin-top:10px" data-act="tab" data-k="job">İlan analizine başla</button></div>`}</div></div>
+  <div><div class="card"><h2>Profil gücü</h2><div class="row" style="justify-content:space-between"><b style="font-size:24px">%${pc}</b><span class="mut">${S.plang==='tr'?'Türkçe':'English'} profil</span></div><div class="bar" style="margin:6px 0 4px"><i style="width:${pc}%;background:var(--ac)"></i></div></div>
+  <div class="card"><h2>Sıradaki adımlar</h2>${steps.map(x=>`<div class="job" style="padding:9px 0"><span style="color:${x[0]?'var(--ok)':'var(--mut)'};font-weight:700">${x[0]?'✓':'○'}</span><div class="jb">${x[1]}</div><button class="b s sm" data-act="tab" data-k="${x[2]}">Git</button></div>`).join('')}</div></div></div>`}
+
+function viewJob(){const c=S.cur;
+  return `<div class="split"><div class="card stick"><h2>İlan</h2>${F('Pozisyon başlığı','cur.title',c.title)}${F('Şirket','cur.company',c.company)}${F('İlan linki (opsiyonel)','cur.url',c.url,'https://')}${TA('İlan metni','cur.jd',c.jd,12,'İlanın tamamını kopyalayıp yapıştır')}
+  <button class="b" data-act="analyze">Analiz et</button><button class="b s" data-act="pasteBM">Yakalayıcıdan al</button><button class="b d" data-act="clearJob">Temizle</button></div><div id="res"></div></div>`}
+
+function viewRes(){
+  if(!A)return `<div class="card empty"><b>İlanı yapıştır, skoru gör</b>ATS uyum skoru, eksik anahtar kelimeler, ilana göre uyarlanmış CV ve niyet mektubu burada görünür.</div>`;
+  const col=A.score>=75?'var(--ok)':A.score>=50?'var(--warn)':'var(--bad)',lbl=A.score>=75?'Güçlü eşleşme':A.score>=50?'Orta eşleşme':'Zayıf eşleşme';
+  const L=S.cur.lang,sub=S.sub||'cv';
+  return `<div class="card"><div class="row" style="gap:18px;flex-wrap:nowrap"><div style="color:var(--tx);flex:none">${gauge(A.score,col)}</div><div style="flex:1;min-width:0"><h2 style="margin:0">${lbl}</h2><div class="mut" style="margin-bottom:8px">${esc(S.cur.title||'İlan')}${S.cur.company?' · '+esc(S.cur.company):''}</div>
+  <div class="mut">Anahtar kelime uyumu %${Math.round(A.kw)}</div><div class="bar" style="margin:3px 0 8px"><i style="width:${A.kw}%;background:${col}"></i></div><div class="mut">CV tamlığı ${A.comp}/25</div><div class="bar" style="margin-top:3px"><i style="width:${A.comp/25*100}%;background:var(--ac)"></i></div>${A.req?`<div class="mut" style="margin-top:8px">İlan deneyimi: en az ${A.req} yıl${S.profile.f.years?' · profilinde '+S.profile.f.years+' yıl':''}</div>`:''}</div></div>
+  <h3>Eşleşen (${A.matched.length})</h3>${A.matched.map(o=>`<span class="chip ok">${esc(o.d)}</span>`).join('')||'<span class="mut">Yok</span>'}
+  <h3>Eksik (${A.missing.length})</h3>${A.missing.map(o=>`<button class="chip no" data-act="addSkill" data-t="${esc(o.d)}" title="Yetkinliklere ekle">+ ${esc(o.d)}</button>`).join('')||'<span class="mut">Yok</span>'}
+  <p class="mut">Eksik kelimeye dokunursan yetkinliklerine eklenir. Sadece gerçekten sahip olduklarını ekle.</p>
+  <h3>CV kontrolü</h3><ul class="chk">${A.checks.map(c=>`<li class="${c[1]?'y':'n'}">${c[1]?'✓':'✗'} ${c[2]}</li>`).join('')}</ul>
+  <div style="margin-top:12px"><button class="b" data-act="saveJob">Takibe ekle</button></div></div>
+  <div class="card"><div class="tabs"><button class="${sub==='cv'?'on':''}" data-act="sub" data-k="cv">Uyarlanmış CV</button><button class="${sub==='mektup'?'on':''}" data-act="sub" data-k="mektup">Niyet mektubu</button></div>
+  <div class="g2"><label>Dil<select data-k="cur.lang" data-re="1"><option value="tr" ${L==='tr'?'selected':''}>Türkçe</option><option value="en" ${L==='en'?'selected':''}>English</option></select></label>${sub==='cv'?'<div></div>':`<label>Ton<select data-k="cur.tone" data-re="1"><option value="resmi" ${S.cur.tone==='resmi'?'selected':''}>Resmi</option><option value="sade" ${S.cur.tone==='sade'?'selected':''}>Sade</option></select></label>`}</div>
+  ${sub==='cv'?`<div class="cvbox"><style>${CVCSS}</style>${cvHTML(tailor(S.profile,A,L))}</div><div class="row" style="margin-top:10px"><button class="b" data-act="cvCopy">Metni kopyala</button><button class="b s" data-act="cvDoc">Word (.doc) indir</button><button class="b s" data-act="cvPrint">PDF / Yazdır</button></div><p class="mut">Yetkinlikler ve iş maddeleri ilana uygunluğa göre sıralandı; hiçbir şey uydurulmaz. ATS için tek sütun, tablo ve ikon yok.</p>`
+  :`<label>Mektup kaynağı<select data-k="cur.mode" data-re="1"><option value="base" ${S.cur.mode!=='auto'?'selected':''}>Kendi şablonum (CV sekmesi)</option><option value="auto" ${S.cur.mode==='auto'?'selected':''}>Otomatik oluştur</option></select></label><textarea data-k="cur.letter" rows="16" id="letter">${esc(S.cur.letter)}</textarea><div class="row" style="margin-top:8px"><button class="b" data-act="letterCopy">Kopyala</button><button class="b s" data-act="letterGen">Yeniden oluştur</button><button class="b s" data-act="letterTxt">.txt indir</button></div>`}</div>`}
+
+const CH=(f,items)=>items.map(([v,l])=>`<button class="fc ${S.search[f].includes(v)?'on':''}" data-act="tg" data-f="${f}" data-v="${v}">${l}</button>`).join('');
+function viewSearch(){const s=S.search;
+  return `<div class="split"><div class="card stick"><h2>Filtreler</h2>${F('Pozisyon / kelimeler (virgül = herhangi biri)','search.kw',s.kw,'satın alma uzmanı, buyer')}<div class="g2">${F('Mutlaka geçsin','search.must',s.must,'SAP')}${F('Geçmesin','search.not',s.not,'staj')}</div>${F('Hariç tutulacak şirketler','search.exc',s.exc,'')}<label><input type="checkbox" data-k="search.syn" data-chk="1" ${s.syn?'checked':''}> Eş anlamlıları da ara (satın alma / satınalma / procurement)</label>
+  <h3>Konum</h3>${F('Şehir / ülke','search.city',s.city)}<div class="mut" style="margin-bottom:6px">Çalışma modeli</div>${CH('wm',OPT.wm)}
+  <h3>Pozisyon</h3><div class="mut" style="margin-bottom:6px">Çalışma türü</div>${CH('jt',OPT.jt)}<div class="mut" style="margin:6px 0">Kıdem</div>${CH('lvl',OPT.lvl)}
+  <h3>Zaman</h3><label>İlan tarihi<select data-k="search.day"><option value="">Farketmez</option><option value="d" ${s.day==='d'?'selected':''}>Son 24 saat</option><option value="w" ${s.day==='w'?'selected':''}>Son 7 gün</option><option value="m" ${s.day==='m'?'selected':''}>Son 30 gün</option></select></label><label><input type="checkbox" data-k="search.easy" data-chk="1" ${s.easy?'checked':''}> Sadece kolay başvuru (LinkedIn)</label>
+  <div class="row"><button class="b s" data-act="saveSearch">Aramayı kaydet</button><button class="b d" data-act="resetSearch">Sıfırla</button></div>
+  ${S.saved.length?`<h3>Kayıtlı aramalar</h3>${S.saved.map((x,i)=>`<span class="tg" style="cursor:pointer" data-act="loadSearch" data-i="${i}">${esc(x.n)} <b data-act="delSearch" data-i="${i}" style="color:var(--bad)">×</b></span>`).join('')}`:''}</div>
+  <div id="slinks">${slinks()}</div></div>`}
+const AV={LinkedIn:'#0a66c2','Indeed TR':'#2557a7','Kariyer.net':'#f26b21','Google İş İlanları':'#4285f4','Eleman.net':'#e11d48','Yenibiriş':'#0891b2',Secretcv:'#7c3aed',Glassdoor:'#0caa41'};
+function ftags(s){const t=[],nm=(o,v)=>(o.find(x=>x[0]===v)||[0,v])[1];list(s.kw).forEach(x=>t.push(['Aranan',x]));list(s.must).forEach(x=>t.push(['Mutlaka',x]));list(s.not).forEach(x=>t.push(['Hariç',x]));list(s.exc).forEach(x=>t.push(['Şirket hariç',x]));if(s.city)t.push(['Konum',s.city]);s.wm.forEach(v=>t.push(['Model',nm(OPT.wm,v)]));s.jt.forEach(v=>t.push(['Tür',nm(OPT.jt,v)]));s.lvl.forEach(v=>t.push(['Kıdem',nm(OPT.lvl,v)]));if(s.day)t.push(['Tarih',{d:'Son 24 saat',w:'Son 7 gün',m:'Son 30 gün'}[s.day]]);if(s.easy)t.push(['','Kolay başvuru']);return t}
+function slinks(){const B=buildQ(S.search),ft=ftags(S.search);
+  return `<div class="card"><div style="margin-bottom:6px">${ft.map(([k,v])=>`<span class="tg"><i>${k}</i>${esc(v)}</span>`).join('')||'<span class="mut">Filtre seçilmedi</span>'}</div><div class="mut">Oluşan arama: <span class="mono">${esc(B.g)||'—'}</span></div></div>`+searchLinks(S.search).map(g=>`<div class="card"><h2>${g.t}</h2>${g.items.map(x=>`<div class="job"><div class="av" style="background:${AV[x.n]||'#475569'}">${esc(x.n.charAt(0))}</div><div class="jb"><b>${x.n}</b> <span class="mut">${esc(x.hint)}</span><div>${x.ok.map(o=>`<span class="tag ok">✓ ${o}</span>`).join('')}${x.manual.map(o=>`<span class="tag w">sitede seç: ${o}</span>`).join('')}</div></div><a href="${esc(x.u)}" target="_blank" rel="noopener"><button class="b sm">Aç ↗</button></a></div>`).join('')}</div>`).join('')+`<p class="mut">Siteler tarayıcıdan otomatik taranamaz. Linkler filtreleri önceden doldurarak açar; beğendiğin ilanı "İlan yakalayıcı" ile İlan sekmesine getir.</p>`}
+
+function viewTrack(){
+  if(!S.jobs.length)return `<div class="card empty"><b>Henüz başvuru kaydı yok</b>İlan sekmesinde bir ilanı analiz edip "Takibe ekle" de.<br><button class="b" style="margin-top:10px" data-act="tab" data-k="job">İlan analizine git</button></div>`;
+  return `<div class="kb">${STAT.map(st=>{const js=S.jobs.filter(j=>j.status===st);return `<div class="col"><h4><b style="color:${STC[st]}">● ${st}</b><span>${js.length}</span></h4>${js.map(j=>{const i=S.jobs.indexOf(j);return `<div class="kc"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="min-width:0">${esc(j.title||'(başlıksız)')}</b><span class="sc ${SC(j.score)}">${j.score}</span></div><div class="mut">${esc(j.company)}</div><div class="mut">${esc(j.date)}${j.url?' · '+esc(detectATS(j.url)[0]):''}</div>
+  <select data-k="jobs.${i}.status" data-re="1">${STAT.map(x=>`<option ${x===j.status?'selected':''}>${x}</option>`).join('')}</select>
+  <div class="row"><button class="b sm" data-act="pack" data-i="${i}">Paket</button>${st!=='Teklif'&&st!=='Red'?`<button class="b s sm" data-act="next" data-i="${i}">İlerlet →</button>`:''}${j.url?`<a href="${esc(j.url)}" target="_blank" rel="noopener"><button class="b s sm">İlan ↗</button></a>`:''}<button class="b s sm" data-act="loadJob" data-i="${i}">Analiz</button><button class="b d sm" data-act="delJob" data-i="${i}">Sil</button></div>
+  <details><summary>Not</summary><textarea data-k="jobs.${i}.note" rows="2">${esc(j.note||'')}</textarea></details></div>`}).join('')||'<div class="mut" style="padding:6px 4px">Boş</div>'}</div>`}).join('')}</div>`}
+
+function viewFill(){const f=S.profile.f;
+  return `<div class="card"><h2>1) Form bilgileri</h2><p class="mut">Ad, e-posta, telefon, şehir ve bağlantılar CV sekmesinden gelir.</p><div class="g2">${F('Ülke','profile.f.country',f.country)}${F('Adres / mahalle','profile.f.addr',f.addr)}${F('Web / portfolyo','profile.f.web',f.web)}${F('Toplam deneyim (yıl)','profile.f.years',f.years)}</div>${TA('Soru-cevap bankası','profile.f.qa',f.qa,9)}<p class="mut">Biçim: <span class="mono">anahtar1|anahtar2 = cevap</span>. Form sorusunda anahtar geçerse cevap yazılır; açılır listede ve evet/hayır seçeneklerinde uygun olanı seçer. Cevabı boş satırlar atlanır. Her zaman doğru olanı yaz (örn. maaş beklentisini sen belirle).</p></div>
+  <div class="card"><h2>2) Form doldurucu (yer imi)</h2><textarea class="mono" rows="4" readonly>${esc(fillBM())}</textarea><button class="b" data-act="copyBM2">Kodu kopyala</button>
+  <ol class="mut"><li>Masaüstü tarayıcıda yeni yer imi oluştur, adres kısmına kodu yapıştır (yer imi çubuğu: Ctrl+Shift+B).</li><li>Başvuru formunda yer imine tıkla: sağ altta panel açılır, alanlar dolar. Yeşil = dolduruldu, turuncu = zorunlu ve boş.</li><li><b>Mektup</b>: önce İlan sekmesinde mektubu kopyala, sonra panelde Mektup'a bas.</li><li><b>Oto</b>: çok adımlı formlarda aç; yeni alan görününce kendisi doldurur.</li><li>Bilgileri değiştirirsen kodu yeniden kopyalayıp yer imini güncelle.</li></ol></div>
+  <div class="card"><h2>3) Başvuru sitesi tanıyıcı</h2>${F('İlan / başvuru linki','fillUrl',S.fillUrl,'https://')}<button class="b s" data-act="detect">Tanı</button><div id="atsres"></div></div>
+  <div class="card"><h2>Engeller ve çözümler</h2><ul class="chk mut" style="padding-left:18px"><li><b>Yapıştırmaya kapalı alanlar:</b> doldurucu değeri doğrudan yazar, sorun olmaz.</li><li><b>Çok adımlı formlar:</b> Oto modunu aç.</li><li><b>Dosya yükleme:</b> tarayıcılar dosyayı koddan seçtirmez. CV'yi PDF olarak hazır tut, yüklemeyi sen yap.</li><li><b>Hesap açma / e-posta doğrulama:</b> şifre yöneticisi kullan; şifre ve kodu ben yazmam.</li><li><b>CAPTCHA, KVKK ve onay kutuları:</b> aşmaya çalışmıyorum, bunlar sende kalır. Hesabın engellenmesini de önler.</li><li><b>Bazı sitelerde yer imi çalışmaz</b> (sıkı güvenlik politikası): alanları panelden değil, CV sekmesinden kopyalayarak doldur.</li></ul></div>`}
+const nfm=v=>parseFloat(String(v||'').replace(/[\s.]/g,'').replace(',','.'))||0,fm=v=>Math.round(v).toLocaleString('tr-TR');
+function viewPay(){const y=S.pay,t=y.title||list(S.search.kw)[0]||S.profile.title||'',reg=y.region==='Türkiye geneli'?'':y.region,g=q=>'https://www.google.com/search?q='+encodeURIComponent(q),yr=new Date().getFullYear();
+  const links=[['Kariyer.net',g(`site:kariyer.net maaş ${t} ${reg}`),'Pozisyon maaş sayfaları'],['Glassdoor',g(`site:glassdoor.com ${t} salary ${reg||'Turkey'}`),'Kullanıcı bildirimli maaşlar'],['Payscale',g(`site:payscale.com ${t} salary Turkey`),'Maaş karşılaştırma'],['Indeed',g(`site:indeed.com ${t} maaş ${reg}`),'Ortalama maaş sayfaları'],['Monster Salary','https://www.monster.com/salary/','Pozisyon adıyla maaş aracı (ABD ağırlıklı)'],['Güncel raporlar',g(`${t} maaş ${reg} ${yr}`),'Haber ve sektör raporları']];
+  const mn=nfm(y.min),tr=nfm(y.tar),mx=nfm(y.max),of=nfm(y.offer),tp=y.type;
+  const sentTR=mn?`Maaş beklentim aylık ${tp} ${fm(mn)}${mx?'–'+fm(mx):''} ${y.cur} aralığındadır; görevin kapsamına ve yan haklara göre esnek olabilirim.`:'',sentEN=mn?`My salary expectation is ${fm(mn)}${mx?'–'+fm(mx):''} ${y.cur} per month (${tp==='brüt'?'gross':'net'}), and I am flexible depending on the scope of the role and benefits.`:'';
+  let v='';if(of&&mn){v=of<mn?`Teklif alt sınırının ${fm(mn-of)} ${y.cur} altında. Karşı teklif olarak ${fm(tr||mn)} ${y.cur} isteyebilirsin.`:of<(tr||mn)?'Teklif alt sınırının üstünde, hedefinin altında. Prim, yan haklar veya 6 ay sonra gözden geçirme talep edebilirsin.':(mx&&of>mx)?'Teklif belirlediğin aralığın üstünde.':'Teklif hedefinle uyumlu.'}
+  return `<div class="hero"><h2>Pozisyonun gerçek değerini araştır</h2><p>Pozisyon adını ve bölgeyi gir; maaş kaynaklarını senin aramanla aç.</p><div class="qs"><input data-k="pay.title" value="${esc(y.title)}" placeholder="${esc(t||'Pozisyon adı')}"><select data-k="pay.region" data-re="1" style="margin:0">${['Türkiye geneli','İstanbul','Ankara','İzmir','Bursa','Kocaeli'].map(r=>`<option ${y.region===r?'selected':''}>${r}</option>`).join('')}</select><span></span></div></div>
+  <div class="split"><div class="card"><h2>Maaş kaynakları${t?` · ${esc(t)}`:''}</h2>${links.map(x=>`<div class="job"><div class="av" style="background:#0f766e">₺</div><div class="jb"><b>${x[0]}</b><div class="mut">${x[2]}</div></div><a href="${esc(x[1])}" target="_blank" rel="noopener"><button class="b sm">Aç ↗</button></a></div>`).join('')}<p class="mut">Kaynaklarda gördüğün aralıkları aşağıya işle. Rakamları uygulama uydurmaz; sen girersin.</p></div>
+  <div><div class="card"><h2>Maaş beklentim</h2><div class="g2">${F('Alt sınır','pay.min',y.min,'örn. 60.000')}${F('Hedef','pay.tar',y.tar,'örn. 70.000')}${F('Üst sınır','pay.max',y.max,'örn. 80.000')}<label>Para birimi / tür<div class="row" style="flex-wrap:nowrap"><select data-k="pay.cur" data-re="1"><option ${y.cur==='TL'?'selected':''}>TL</option><option ${y.cur==='USD'?'selected':''}>USD</option><option ${y.cur==='EUR'?'selected':''}>EUR</option></select><select data-k="pay.type" data-re="1"><option ${tp==='brüt'?'selected':''}>brüt</option><option ${tp==='net'?'selected':''}>net</option></select></div></label></div>
+  ${mn?`<h3>"Maaş beklentiniz nedir?" cevabı</h3><div class="item"><b>TR</b><br>${esc(sentTR)}</div><div class="item"><b>EN</b><br>${esc(sentEN)}</div><button class="b s" data-act="payQA">Form doldurucuya ekle</button><button class="b s" data-act="payCopy">TR cevabı kopyala</button>`:'<p class="mut">Alt sınırı girince cevap cümleleri oluşur.</p>'}</div>
+  <div class="card"><h2>Teklifi değerlendir</h2>${F('Aldığın teklif (aylık)','pay.offer',y.offer,'örn. 65.000')}${v?`<div class="item"><b>${esc(v)}</b></div>`:'<p class="mut">Beklentini girip teklif tutarını yazınca değerlendirme çıkar.</p>'}</div></div></div>
+  <div class="cols"><div class="card"><h2>Maaş beklentisi sorulduğunda</h2><ul class="mut" style="padding-left:18px;margin:0"><li>Tek rakam yerine aralık ver; alt sınırın gerçekten kabul edebileceğin rakam olsun.</li><li>Önce pozisyonun kapsamını ve yan hakları sor, sonra rakam söyle.</li><li>Kaynaklarda gördüğün aralıkla tutarlı kal.</li></ul></div><div class="card"><h2>Teklif pazarlığı</h2><ul class="mut" style="padding-left:18px;margin:0"><li>Teklife hemen evet deme, düşünmek için süre iste.</li><li>Rakam dışında prim, izin, uzaktan çalışma ve yan hakları da konuş.</li><li>Karşı teklifi somut başarılarınla destekle (CV'deki rakamlı maddeler).</li></ul></div></div>
+  <div class="card"><h2>Mevcut işte zam isteme</h2><ul class="mut" style="padding-left:18px;margin:0"><li>Büyük bir başarıdan sonra ya da performans değerlendirmesi öncesinde konuş.</li><li>Yukarıdaki kaynaklardan piyasa aralığını yanında götür.</li></ul></div>`}
+
+function viewTools(){return `<div class="card"><h2>İlan yakalayıcı (yer imi)</h2><p class="mut">İlan sayfasında yer imine tıkla; ilan metni panoya alınır. Sonra İlan sekmesinde <b>Yakalayıcıdan al</b>. Kurulum: yeni yer imi oluştur, adres kısmına kodu yapıştır.</p><textarea class="mono" rows="4" readonly>${esc(captureBM())}</textarea><button class="b" data-act="copyBM1">Kodu kopyala</button></div>
+  <div class="card"><h2>Yedek</h2><p class="mut">Tarayıcı verisi silinirse kaybolur. Düzenli yedekle.</p><button class="b" data-act="expJSON">Yedeği indir</button><button class="b s" data-act="copyJSON">Yedeği kopyala</button><label style="margin-top:8px">Yedeği geri yükle (JSON yapıştır)<textarea id="imp" rows="3"></textarea></label><button class="b s" data-act="impJSON">Geri yükle</button></div>`}
+
+function render(){renderNav();const t=TABS.find(x=>x[0]===S.tab)||TABS[0];$('#ttl').innerHTML=`<h1>${t[2]}</h1><p>${t[3]}</p>`;
+  $('#main').innerHTML=({pay:viewPay,home:viewHome,cv:viewCV,job:viewJob,search:viewSearch,fill:viewFill,track:viewTrack,tools:viewTools}[S.tab])();if(S.tab==='job')$('#res').innerHTML=viewRes()}
+
+/* ---------- olaylar ---------- */
+function runAnalyze(){const c=S.cur;if(!c.jd.trim()){toast('Önce ilan metnini yapıştır');return}
+  setLang(/[çğıöşüÇĞİÖŞÜ]/.test(c.jd)||/\b(ve|için|ile|olan)\b/i.test(c.jd)?'tr':'en');
+  A=analyze(c.jd,c.title);c.letter=genLetter(S.profile,A,c);save();$('#res').innerHTML=viewRes();$('#res').scrollIntoView({behavior:'smooth'})}
+function curModel(job){const a=job?analyze(job.jd,job.title):A;const lang=S.cur.lang;return {a,m:tailor(S.profile,a,lang)}}
+function printCV(m){$('#printArea').innerHTML=`<style>${CVCSS}</style>`+cvHTML(m);document.body.classList.add('printing');try{window.print()}catch(e){toast('Yazdırma engellendi – .doc indir ya da kopyala')}document.body.classList.remove('printing')}
+const docWrap=(m)=>`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>${CVCSS}</style></head><body>${cvHTML(m)}</body></html>`;
+const fname=(j,ext)=>`${S.profile.name||'CV'} - CV${j&&j.company?' - '+j.company:''}.${ext}`.replace(/[^\w.\-çğıöşüÇĞİÖŞÜ ]/g,'');
+
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k)return;
+  setPath(S,k,t.dataset.chk?t.checked:t.value);save();if(t.dataset.chk&&S.tab==='search')$('#slinks').innerHTML=slinks();if(S.tab==='search'&&k.startsWith('search.'))$('#slinks').innerHTML=slinks()});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.re)return;
+  setPath(S,t.dataset.k,t.value);
+  if(t.dataset.k==='cur.lang'){setLang(t.value);if(S.cur.jd.trim())A=analyze(S.cur.jd,S.cur.title)}
+  if(t.dataset.k.startsWith('cur.')&&(t.dataset.k==='cur.lang'||t.dataset.k==='cur.tone'||t.dataset.k==='cur.mode')&&A){S.cur.letter=genLetter(S.profile,A,S.cur)}
+  save();render()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i,p=S.profile;
+  switch(a){
+    case 'more':S.more=!S.more;renderNav();break;
+    case 'tab':S.more=false;S.tab=b.dataset.k;save();render();window.scrollTo(0,0);break;
+    case 'addExp':p.exp.push({co:'',role:'',dates:'',bullets:''});save();render();break;
+    case 'delExp':p.exp.splice(i,1);if(!p.exp.length)p.exp.push({co:'',role:'',dates:'',bullets:''});save();render();break;
+    case 'addEdu':p.edu.push({school:'',deg:'',dates:''});save();render();break;
+    case 'delEdu':p.edu.splice(i,1);if(!p.edu.length)p.edu.push({school:'',deg:'',dates:''});save();render();break;
+    case 'analyze':runAnalyze();break;
+    case 'clearJob':S.cur=Object.assign(S.cur,{title:'',company:'',url:'',jd:'',letter:''});A=null;save();render();break;
+    case 'pasteBM':{let txt='';try{txt=await navigator.clipboard.readText()}catch(_){}
+      if(!txt){txt=window.prompt?(prompt('Panoya erişilemedi. Yakalayıcının kopyaladığı metni buraya yapıştır:')||''):''}
+      if(txt.startsWith('BP:')){try{const d=JSON.parse(txt.slice(3));S.cur.url=d.u;S.cur.title=(d.t||'').split(/\s[-|–·]\s/)[0].trim();S.cur.jd=d.d;save();render();toast('İlan alındı, "Analiz et"e bas')}catch(_){toast('Veri okunamadı')}}
+      else toast('Pano boş ya da yakalayıcı verisi değil – ilan metnini elle yapıştır');break}
+    case 'addSkill':p.skills=(p.skills?p.skills.replace(/[,\s]+$/,'')+', ':'')+b.dataset.t;save();if(S.cur.jd)runAnalyze();toast('Yetkinliklere eklendi');break;
+    case 'saveJob':{const c=S.cur;S.jobs.unshift({id:Date.now(),title:c.title,company:c.company,url:c.url,jd:c.jd,letter:c.letter,score:A.score,status:'Aday',note:'',date:new Date().toLocaleDateString('tr-TR')});save();toast('Takibe eklendi');renderNav();break}
+    case 'cvCopy':copy(cvText(curModel().m),'CV metni kopyalandı');break;
+    case 'cvDoc':download(fname(S.cur,'doc'),docWrap(curModel().m),'application/msword');break;
+    case 'cvPrint':printCV(curModel().m);break;
+    case 'letterCopy':copy(S.cur.letter,'Mektup kopyalandı');break;
+    case 'letterGen':S.cur.letter=genLetter(p,A,S.cur);save();$('#letter').value=S.cur.letter;break;
+    case 'letterTxt':download(`Niyet mektubu${S.cur.company?' - '+S.cur.company:''}.txt`,S.cur.letter,'text/plain');break;
+    case 'filter':S.trackFilter=b.dataset.k;render();break;
+    case 'loadJob':{const j=S.jobs[i];Object.assign(S.cur,{title:j.title,company:j.company,url:j.url,jd:j.jd,letter:j.letter});S.tab='job';render();runAnalyze();break}
+    case 'delJob':S.jobs.splice(i,1);save();render();break;
+    case 'pack':{const j=S.jobs[i];if(j.url){try{window.open(j.url,'_blank','noopener')}catch(_){}}
+      const {m}=curModel(j);await copy(j.letter||'','Mektup panoda. CV için aşağıdaki indirmeyi kullan');
+      download(fname(j,'doc'),docWrap(m),'application/msword');if(j.status==='Aday'){j.status='Hazır';save();render()}break}
+    case 'payQA':{const y=S.pay,val=nfm(y.tar)||nfm(y.min);['tr','en'].forEach(l=>{const f=S.pr[l].f,ln='maaş|salary|ücret beklenti|expected salary = '+val;/^maaş\|salary\|ücret beklenti.*$/m.test(f.qa)?f.qa=f.qa.replace(/^maaş\|salary\|ücret beklenti.*$/m,ln):f.qa=ln+'\n'+f.qa});save();toast('Form doldurucuya eklendi (yer imi kodunu yenile)');break}
+    case 'payCopy':{const y=S.pay,mn=nfm(y.min),mx=nfm(y.max);copy(`Maaş beklentim aylık ${y.type} ${fm(mn)}${mx?'–'+fm(mx):''} ${y.cur} aralığındadır; görevin kapsamına ve yan haklara göre esnek olabilirim.`,'Kopyalandı');break}
+    case 'qs':S.tab='search';save();render();window.scrollTo(0,0);break;
+    case 'sub':S.sub=b.dataset.k;render();break;
+    case 'next':{const j=S.jobs[i],x=STAT.indexOf(j.status);if(x<STAT.length-2){j.status=STAT[x+1];save();render()}break}
+    case 'plang':setLang(b.dataset.l);A=null;save();render();break;
+    case 'tg':{const a=S.search[b.dataset.f],v=b.dataset.v,x=a.indexOf(v);x>-1?a.splice(x,1):a.push(v);save();render();break}
+    case 'saveSearch':{const q=S.search;S.saved.unshift({n:(list(q.kw)[0]||'Arama')+' · '+(q.city||'tümü'),s:JSON.parse(JSON.stringify(q))});S.saved=S.saved.slice(0,12);save();render();toast('Kaydedildi');break}
+    case 'loadSearch':S.search=Object.assign(defSearch(),JSON.parse(JSON.stringify(S.saved[i].s)));save();render();break;
+    case 'delSearch':S.saved.splice(i,1);save();render();break;
+    case 'resetSearch':S.search=defSearch();save();render();break;
+    case 'detect':{const d=detectATS(S.fillUrl);$('#atsres').innerHTML=`<p><b>${esc(d[0])}</b><br><span class="mut">${esc(d[1])}</span></p>`;break}
+    case 'copyBM1':copy(captureBM(),'Kod kopyalandı');break;
+    case 'copyBM2':copy(fillBM(),'Kod kopyalandı');break;
+    case 'expJSON':download('basvuru-pilot-yedek.json',JSON.stringify(S),'application/json');break;
+    case 'copyJSON':copy(JSON.stringify(S),'Yedek kopyalandı');break;
+    case 'impJSON':try{const r=JSON.parse($('#imp').value);normS(r);save();render();toast('Geri yüklendi')}catch(_){toast('Geçersiz JSON')}break;
+  }});
+render();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
+</body>
+</html>
