@@ -1262,5 +1262,30 @@
     "komisyon": 138.01,
     "puan": 61.6,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.309, MA200 üstünde, Puan 62)"
+  },
+  {
+    "tarih": "2026-12-11",
+    "sembol": "BAHKM",
+    "yon": "SAT",
+    "adet": 468.0288,
+    "fiyat": 182.4,
+    "tutar": 85368.45,
+    "komisyon": 128.05,
+    "gerekce": "takip eden stop tetiklendi (fiyat 182.40 < stop 182.73; zirve 224.70)",
+    "puan": 64.8,
+    "tutma_gunu": 11,
+    "stop_cikisi": true,
+    "getiri_yuzde": -17.5
+  },
+  {
+    "tarih": "2026-12-11",
+    "sembol": "HKTM",
+    "yon": "AL",
+    "adet": 6628.7021,
+    "fiyat": 12.84,
+    "tutar": 85240.4,
+    "komisyon": 127.86,
+    "puan": 68.0,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.144, MA200 üstünde, Puan 68)"
   }
 ]

@@ -9,15 +9,15 @@
       "adet": 10339.77916937961,
       "maliyet": 14.45,
       "eklenme_tarihi": "2026-11-20T16:18:36.046716",
-      "son_fiyat": 15.550000190734863,
-      "en_yuksek": 15.55
+      "son_fiyat": 15.739999771118164,
+      "en_yuksek": 15.74
     },
     {
       "sembol": "OZYSR",
       "adet": 10779.928499100675,
       "maliyet": 13.86,
       "eklenme_tarihi": "2026-11-20T16:18:36.046727",
-      "son_fiyat": 14.710000038146973,
+      "son_fiyat": 14.539999961853027,
       "en_yuksek": 14.79
     },
     {
@@ -25,16 +25,8 @@
       "adet": 2483.6384629948516,
       "maliyet": 33.28,
       "eklenme_tarihi": "2026-11-20T22:35:58.743635",
-      "son_fiyat": 32.0,
+      "son_fiyat": 31.959999084472656,
       "en_yuksek": 33.4
-    },
-    {
-      "sembol": "BAHKM",
-      "adet": 468.0287724219832,
-      "maliyet": 221.1,
-      "eklenme_tarihi": "2026-11-30T20:25:04.543415",
-      "son_fiyat": 199.0,
-      "en_yuksek": 224.7
     },
     {
       "sembol": "RNPOL",
@@ -43,6 +35,14 @@
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
       "son_fiyat": 2.3399999141693115,
       "en_yuksek": 2.43
+    },
+    {
+      "sembol": "HKTM",
+      "adet": 6628.702089136186,
+      "maliyet": 12.84,
+      "eklenme_tarihi": "2026-12-11T08:01:35.037312",
+      "son_fiyat": 12.84,
+      "en_yuksek": 12.84
     }
   ],
   "son_rebalans_tarihi": "2026-12-11",
@@ -152,6 +152,10 @@
     "METRO": {
       "tarih": "2026-11-30",
       "puan": 62.5
+    },
+    "BAHKM": {
+      "tarih": "2026-12-11",
+      "puan": 64.8
     }
   }
 }
