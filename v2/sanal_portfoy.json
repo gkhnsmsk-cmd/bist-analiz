@@ -9,19 +9,19 @@
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 13040.0,
-      "en_yuksek": 13040.0
+      "son_fiyat": 13460.0,
+      "en_yuksek": 13460.0
     },
     {
       "sembol": "KRPLS",
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 10.329999923706055,
+      "son_fiyat": 10.739999771118164,
       "en_yuksek": 11.56
     }
   ],
-  "son_rebalans_tarihi": "2026-12-10",
+  "son_rebalans_tarihi": "2026-12-11",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
