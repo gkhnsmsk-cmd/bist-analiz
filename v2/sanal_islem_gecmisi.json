@@ -645,5 +645,16 @@
     "tutma_gunu": 14,
     "stop_cikisi": false,
     "getiri_yuzde": -11.55
+  },
+  {
+    "tarih": "2026-12-11",
+    "sembol": "ETILR",
+    "yon": "AL",
+    "adet": 30157.1305,
+    "fiyat": 6.73,
+    "tutar": 203262.38,
+    "komisyon": 304.89,
+    "puan": 90.9,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.037, MA200 üstünde, Puan 91)"
   }
 ]
