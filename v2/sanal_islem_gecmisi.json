@@ -656,5 +656,16 @@
     "komisyon": 304.89,
     "puan": 90.9,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.037, MA200 üstünde, Puan 91)"
+  },
+  {
+    "tarih": "2026-12-12",
+    "sembol": "OZYSR",
+    "yon": "AL",
+    "adet": 13662.7739,
+    "fiyat": 14.74,
+    "tutar": 201691.82,
+    "komisyon": 302.54,
+    "puan": 93.0,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.242, MA200 üstünde, Puan 93)"
   }
 ]

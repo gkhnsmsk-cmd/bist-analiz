@@ -2,14 +2,14 @@
   "baslangic_butce": 1000000.0,
   "baslangic_tarihi": "2026-09-11",
   "hedef_aylik_yuzde": 10.0,
-  "nakit": 396657.1331336156,
+  "nakit": 194965.30843040324,
   "pozisyonlar": [
     {
       "sembol": "DOCO",
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 13312.5,
+      "son_fiyat": 13450.0,
       "en_yuksek": 13460.0
     },
     {
@@ -17,7 +17,7 @@
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 10.789999961853027,
+      "son_fiyat": 10.899999618530273,
       "en_yuksek": 11.56
     },
     {
@@ -25,11 +25,19 @@
       "adet": 30157.13052560368,
       "maliyet": 6.73,
       "eklenme_tarihi": "2026-12-11T08:00:42.817944",
-      "son_fiyat": 6.73,
+      "son_fiyat": 6.539999961853027,
       "en_yuksek": 6.73
+    },
+    {
+      "sembol": "OZYSR",
+      "adet": 13662.773878301055,
+      "maliyet": 14.74,
+      "eklenme_tarihi": "2026-12-12T00:41:24.003748",
+      "son_fiyat": 14.74,
+      "en_yuksek": 14.74
     }
   ],
-  "son_rebalans_tarihi": "2026-12-11",
+  "son_rebalans_tarihi": "2026-12-12",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
