@@ -1,70 +1,70 @@
 BIST Analiz Platformu — Backtest Raporu
-Çalıştırma zamanı: 05.12.2026 15:25
+Çalıştırma zamanı: 12.12.2026 21:52
 Kapsam: TUM · Geçmiş: 5.0 yıl · Adım: 5 iş günü · Puanlama penceresi: 500 iş günü
 Hisse sayısı: 538
 ======================================================================
 
-Toplam 95929 tarihsel puanlama noktası test edildi.
+Toplam 96045 tarihsel puanlama noktası test edildi.
 
-10 günlük ufukta korelasyon: +0.045 → ölçülebilir bir ilişki YOK — puan bu ufukta ileri getiriyi öngörmüyor gibi görünüyor.
-  İstatistiksel kontrol: örnekler 2.0 kat örtüştüğü için etkin örnek sayısı ~47964 (ham 95929 değil); t≈+9.8 → bu ilişki rastlantıyla açıklanamayacak kadar güçlü.
+10 günlük ufukta korelasyon: +0.046 → ölçülebilir bir ilişki YOK — puan bu ufukta ileri getiriyi öngörmüyor gibi görünüyor.
+  İstatistiksel kontrol: örnekler 2.0 kat örtüştüğü için etkin örnek sayısı ~48022 (ham 96045 değil); t≈+10.1 → bu ilişki rastlantıyla açıklanamayacak kadar güçlü.
 Puan kovaları arttıkça ortalama 10 günlük getiri de MONOTON şekilde arttı (düşükten yükseğe düzenli bir sıralama var).
 
 Kova bazlı sonuçlar:
-  🔴 UZAK DUR/SAT (<40) (n=26737): 5g ort=%-0.10 (pozitif oran %47) 10g ort=%+0.11 (pozitif oran %47) 20g ort=%+0.22 (pozitif oran %46)
-  🟠 ZAYIF/BEKLE (40-52) (n=29408): 5g ort=%+0.50 (pozitif oran %48) 10g ort=%+0.95 (pozitif oran %48) 20g ort=%+2.21 (pozitif oran %47)
-  🟡 İZLE/TUT (52-62) (n=16168): 5g ort=%+0.48 (pozitif oran %48) 10g ort=%+1.10 (pozitif oran %49) 20g ort=%+2.40 (pozitif oran %48)
-  🟢 AL (62-72) (n=14566): 5g ort=%+0.94 (pozitif oran %51) 10g ort=%+1.68 (pozitif oran %50) 20g ort=%+3.09 (pozitif oran %50)
-  🟢 GÜÇLÜ AL (72+) (n=9050): 5g ort=%+1.53 (pozitif oran %53) 10g ort=%+2.80 (pozitif oran %54) 20g ort=%+5.00 (pozitif oran %54)
+  🔴 UZAK DUR/SAT (<40) (n=27096): 5g ort=%-0.07 (pozitif oran %46) 10g ort=%+0.02 (pozitif oran %46) 20g ort=%+0.07 (pozitif oran %46)
+  🟠 ZAYIF/BEKLE (40-52) (n=29542): 5g ort=%+0.48 (pozitif oran %47) 10g ort=%+0.91 (pozitif oran %47) 20g ort=%+2.14 (pozitif oran %47)
+  🟡 İZLE/TUT (52-62) (n=16081): 5g ort=%+0.47 (pozitif oran %48) 10g ort=%+1.08 (pozitif oran %49) 20g ort=%+2.48 (pozitif oran %48)
+  🟢 AL (62-72) (n=14393): 5g ort=%+0.89 (pozitif oran %50) 10g ort=%+1.64 (pozitif oran %50) 20g ort=%+3.28 (pozitif oran %50)
+  🟢 GÜÇLÜ AL (72+) (n=8933): 5g ort=%+1.52 (pozitif oran %52) 10g ort=%+2.79 (pozitif oran %54) 20g ort=%+5.18 (pozitif oran %54)
 
-Walk-forward kontrolü — ilk yarı korelasyon: +0.030, ikinci yarı korelasyon: +0.054.
+Walk-forward kontrolü — ilk yarı korelasyon: +0.029, ikinci yarı korelasyon: +0.058.
 İki dönem arasında yön/tutarlılık farklı — bulguya temkinli yaklaşılmalı, muhtemelen tek bir piyasa rejimine özgü.
 
 ======================================================================
 GERÇEKÇİLİK KATMANI — maliyet, tavan/taban, endeks karşılaştırması
 ======================================================================
-Toplam gözlem                         : 95,929
-Gerçekte İŞLEME DÖNÜŞTÜRÜLEMEZ olan   : 10,905 (%11.4)
-  bunlardan TAVANDA olanlar           : 3,185
+Toplam gözlem                         : 96,045
+Gerçekte İŞLEME DÖNÜŞTÜRÜLEMEZ olan   : 10,944 (%11.4)
+  bunlardan TAVANDA olanlar           : 3,186
   (tavandaki hisse alınamaz; sığ hisseler de işlem dışı sayıldı)
 
 PORTFÖY SİMÜLASYONU — her dönem en yüksek puanlı 10 hisse
   (işlem maliyeti düşülmüş: al+sat turu %0.5)
 ----------------------------------------------------------------------
-  Dönem sayısı                    : 913
-  Ortalama dönem getirisi (NET)   : %+1.032
-  Aynı dönemde ENDEKS             : %+1.088
-  ENDEKS ÜSTÜ FARK                : %-0.056
+  Dönem sayısı                    : 917
+  Ortalama dönem getirisi (NET)   : %+0.995
+  Aynı dönemde ENDEKS             : %+1.037
+  ENDEKS ÜSTÜ FARK                : %-0.043
   ⚠️  Strateji endeksi YENEMİYOR — bu durumda tek tek hisse seçmek yerine endeks fonu almak daha mantıklıdır.
   Kazanma oranı                   : %56.3
-  Ortalama kazanç / kayıp         : %+5.74 / %-5.03
-  Profit factor                   : 1.47
-  Sharpe (dönemsel)               : 0.149
-  Sortino (dönemsel)              : 0.245
-  Maksimum düşüş (drawdown)       : %-90.97
+  Ortalama kazanç / kayıp         : %+5.72 / %-5.09
+  Profit factor                   : 1.45
+  Sharpe (dönemsel)               : 0.143
+  Sortino (dönemsel)              : 0.237
+  Maksimum düşüş (drawdown)       : %-89.26
 
   NOT: Sharpe/Sortino DÖNEMSELDİR (yıllıklaştırılmamıştır); farklı ufuklar arasında kıyaslanmamalıdır.
 
 ======================================================================
 AŞIRI UZAMA CEZASI — ÖNCE / SONRA KARŞILAŞTIRMASI
 ======================================================================
-Aynı 95,929 gözlem üzerinde iki puanlama sürümü kıyaslandı.
+Aynı 96,045 gözlem üzerinde iki puanlama sürümü kıyaslandı.
 
 ESKİ puanlama (aşırı uzama cezası YOK)
    Sıralama gücü (Spearman)     : +nan
-   En yüksek puanlı %20 getirisi : %+2.24
-   En düşük  puanlı %20 getirisi : %-0.00
-   Aradaki fark (spread)         : %+2.24
+   En yüksek puanlı %20 getirisi : %+2.20
+   En düşük  puanlı %20 getirisi : %-0.09
+   Aradaki fark (spread)         : %+2.30
 
 YENİ puanlama (aşırı uzama cezası VAR)
    Sıralama gücü (Spearman)     : +nan
-   En yüksek puanlı %20 getirisi : %+2.24
-   En düşük  puanlı %20 getirisi : %-0.00
-   Aradaki fark (spread)         : %+2.24
+   En yüksek puanlı %20 getirisi : %+2.20
+   En düşük  puanlı %20 getirisi : %-0.09
+   Aradaki fark (spread)         : %+2.30
 
 ----------------------------------------------------------------------
 Sıralama gücü değişimi : +nan → +nan (+nan)
-Spread değişimi        : %+2.24 → %+2.24 (+0.00 puan)
+Spread değişimi        : %+2.30 → %+2.30 (+0.00 puan)
 SONUÇ: İki sürüm arasında anlamlı fark yok. Ceza zarar vermiyor ama ölçülebilir bir fayda da göstermiyor.
 
 ⚠️ KAPSAM VE SINIRLAR — sonuçları yorumlarken bunları göz önünde tutun:
