@@ -9,15 +9,15 @@
       "adet": 10339.77916937961,
       "maliyet": 14.45,
       "eklenme_tarihi": "2026-11-20T16:18:36.046716",
-      "son_fiyat": 15.989999771118164,
-      "en_yuksek": 15.99
+      "son_fiyat": 16.0,
+      "en_yuksek": 16.0
     },
     {
       "sembol": "OZYSR",
       "adet": 10779.928499100675,
       "maliyet": 13.86,
       "eklenme_tarihi": "2026-11-20T16:18:36.046727",
-      "son_fiyat": 14.789999961853027,
+      "son_fiyat": 14.760000228881836,
       "en_yuksek": 14.84
     },
     {
@@ -25,7 +25,7 @@
       "adet": 2483.6384629948516,
       "maliyet": 33.28,
       "eklenme_tarihi": "2026-11-20T22:35:58.743635",
-      "son_fiyat": 32.2599983215332,
+      "son_fiyat": 32.36000061035156,
       "en_yuksek": 33.4
     },
     {
@@ -33,16 +33,16 @@
       "adet": 38927.62677053073,
       "maliyet": 2.36,
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
-      "son_fiyat": 2.3499999046325684,
-      "en_yuksek": 2.43
+      "son_fiyat": 2.450000047683716,
+      "en_yuksek": 2.45
     },
     {
       "sembol": "HRKET",
       "adet": 11000.560426986862,
       "maliyet": 7.78,
       "eklenme_tarihi": "2026-12-15T08:31:53.680397",
-      "son_fiyat": 7.78,
-      "en_yuksek": 7.78
+      "son_fiyat": 7.909999847412109,
+      "en_yuksek": 7.91
     }
   ],
   "son_rebalans_tarihi": "2026-12-15",
