@@ -1287,5 +1287,29 @@
     "komisyon": 127.86,
     "puan": 68.0,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.144, MA200 üstünde, Puan 68)"
+  },
+  {
+    "tarih": "2026-12-15",
+    "sembol": "HKTM",
+    "yon": "SAT",
+    "adet": 6628.7021,
+    "fiyat": 12.95,
+    "tutar": 85841.69,
+    "komisyon": 128.76,
+    "puan": 69.0,
+    "tutma_gunu": 4,
+    "gerekce": "takas: HRKET birikim skoru +0.301, bu pozisyonunki +0.191 (marj: 0.10)",
+    "getiri_yuzde": 0.86
+  },
+  {
+    "tarih": "2026-12-15",
+    "sembol": "HRKET",
+    "yon": "AL",
+    "adet": 11000.5604,
+    "fiyat": 7.78,
+    "tutar": 85712.93,
+    "komisyon": 128.57,
+    "puan": 64.4,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.301, MA200 üstünde, Puan 64)"
   }
 ]
