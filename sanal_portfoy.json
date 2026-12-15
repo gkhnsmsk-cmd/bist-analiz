@@ -9,23 +9,23 @@
       "adet": 10339.77916937961,
       "maliyet": 14.45,
       "eklenme_tarihi": "2026-11-20T16:18:36.046716",
-      "son_fiyat": 15.6899995803833,
-      "en_yuksek": 15.74
+      "son_fiyat": 15.75,
+      "en_yuksek": 15.75
     },
     {
       "sembol": "OZYSR",
       "adet": 10779.928499100675,
       "maliyet": 13.86,
       "eklenme_tarihi": "2026-11-20T16:18:36.046727",
-      "son_fiyat": 14.739999771118164,
-      "en_yuksek": 14.79
+      "son_fiyat": 14.84000015258789,
+      "en_yuksek": 14.84
     },
     {
       "sembol": "CELHA",
       "adet": 2483.6384629948516,
       "maliyet": 33.28,
       "eklenme_tarihi": "2026-11-20T22:35:58.743635",
-      "son_fiyat": 32.060001373291016,
+      "son_fiyat": 32.099998474121094,
       "en_yuksek": 33.4
     },
     {
@@ -33,7 +33,7 @@
       "adet": 38927.62677053073,
       "maliyet": 2.36,
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
-      "son_fiyat": 2.369999885559082,
+      "son_fiyat": 2.299999952316284,
       "en_yuksek": 2.43
     },
     {
@@ -41,11 +41,11 @@
       "adet": 6628.702089136186,
       "maliyet": 12.84,
       "eklenme_tarihi": "2026-12-11T08:01:35.037312",
-      "son_fiyat": 12.899999618530273,
-      "en_yuksek": 12.9
+      "son_fiyat": 13.0,
+      "en_yuksek": 13.0
     }
   ],
-  "son_rebalans_tarihi": "2026-12-12",
+  "son_rebalans_tarihi": "2026-12-15",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
