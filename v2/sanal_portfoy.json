@@ -9,7 +9,7 @@
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 12972.5,
+      "son_fiyat": 12850.0,
       "en_yuksek": 13460.0
     },
     {
@@ -17,7 +17,7 @@
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 10.399999618530273,
+      "son_fiyat": 10.979999542236328,
       "en_yuksek": 11.56
     },
     {
@@ -25,7 +25,7 @@
       "adet": 30157.13052560368,
       "maliyet": 6.73,
       "eklenme_tarihi": "2026-12-11T08:00:42.817944",
-      "son_fiyat": 6.0,
+      "son_fiyat": 6.679999828338623,
       "en_yuksek": 6.73
     },
     {
@@ -33,16 +33,16 @@
       "adet": 13662.773878301055,
       "maliyet": 14.74,
       "eklenme_tarihi": "2026-12-12T00:41:24.003748",
-      "son_fiyat": 14.850000381469727,
-      "en_yuksek": 14.85
+      "son_fiyat": 15.0,
+      "en_yuksek": 15.0
     },
     {
       "sembol": "BAHKM",
       "adet": 1081.5158914875424,
       "maliyet": 180.0,
       "eklenme_tarihi": "2026-12-16T03:03:58.693333",
-      "son_fiyat": 180.1999969482422,
-      "en_yuksek": 180.2
+      "son_fiyat": 181.0,
+      "en_yuksek": 181.0
     }
   ],
   "son_rebalans_tarihi": "2026-12-16",
