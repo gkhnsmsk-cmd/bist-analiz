@@ -1311,5 +1311,29 @@
     "komisyon": 128.57,
     "puan": 64.4,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.301, MA200 üstünde, Puan 64)"
+  },
+  {
+    "tarih": "2026-12-16",
+    "sembol": "HRKET",
+    "yon": "SAT",
+    "adet": 11000.5604,
+    "fiyat": 7.81,
+    "tutar": 85914.38,
+    "komisyon": 128.87,
+    "puan": 64.4,
+    "tutma_gunu": 1,
+    "gerekce": "takas: IHEVA birikim skoru +0.429, bu pozisyonunki +0.274 (marj: 0.10)",
+    "getiri_yuzde": 0.39
+  },
+  {
+    "tarih": "2026-12-16",
+    "sembol": "IHEVA",
+    "yon": "AL",
+    "adet": 43043.6317,
+    "fiyat": 1.99,
+    "tutar": 85785.51,
+    "komisyon": 128.68,
+    "puan": 61.4,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.429, MA200 üstünde, Puan 61)"
   }
 ]

@@ -9,7 +9,7 @@
       "adet": 10339.77916937961,
       "maliyet": 14.45,
       "eklenme_tarihi": "2026-11-20T16:18:36.046716",
-      "son_fiyat": 16.0,
+      "son_fiyat": 15.899999618530273,
       "en_yuksek": 16.0
     },
     {
@@ -17,15 +17,15 @@
       "adet": 10779.928499100675,
       "maliyet": 13.86,
       "eklenme_tarihi": "2026-11-20T16:18:36.046727",
-      "son_fiyat": 14.760000228881836,
-      "en_yuksek": 14.84
+      "son_fiyat": 14.850000381469727,
+      "en_yuksek": 14.85
     },
     {
       "sembol": "CELHA",
       "adet": 2483.6384629948516,
       "maliyet": 33.28,
       "eklenme_tarihi": "2026-11-20T22:35:58.743635",
-      "son_fiyat": 32.36000061035156,
+      "son_fiyat": 32.220001220703125,
       "en_yuksek": 33.4
     },
     {
@@ -33,19 +33,19 @@
       "adet": 38927.62677053073,
       "maliyet": 2.36,
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
-      "son_fiyat": 2.450000047683716,
+      "son_fiyat": 2.359999895095825,
       "en_yuksek": 2.45
     },
     {
-      "sembol": "HRKET",
-      "adet": 11000.560426986862,
-      "maliyet": 7.78,
-      "eklenme_tarihi": "2026-12-15T08:31:53.680397",
-      "son_fiyat": 7.909999847412109,
-      "en_yuksek": 7.91
+      "sembol": "IHEVA",
+      "adet": 43043.63171422673,
+      "maliyet": 1.99,
+      "eklenme_tarihi": "2026-12-16T03:04:30.644058",
+      "son_fiyat": 1.99,
+      "en_yuksek": 1.99
     }
   ],
-  "son_rebalans_tarihi": "2026-12-15",
+  "son_rebalans_tarihi": "2026-12-16",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
