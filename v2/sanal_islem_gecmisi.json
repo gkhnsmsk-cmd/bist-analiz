@@ -667,5 +667,16 @@
     "komisyon": 302.54,
     "puan": 93.0,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.242, MA200 üstünde, Puan 93)"
+  },
+  {
+    "tarih": "2026-12-16",
+    "sembol": "BAHKM",
+    "yon": "AL",
+    "adet": 1081.5159,
+    "fiyat": 180.0,
+    "tutar": 194965.31,
+    "komisyon": 292.45,
+    "puan": 80.8,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.052, MA200 üstünde, Puan 81)"
   }
 ]
