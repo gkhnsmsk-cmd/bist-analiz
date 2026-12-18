@@ -1335,5 +1335,55 @@
     "komisyon": 128.68,
     "puan": 61.4,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.429, MA200 üstünde, Puan 61)"
+  },
+  {
+    "tarih": "2026-12-18",
+    "sembol": "ENERY",
+    "yon": "SAT",
+    "adet": 10339.7792,
+    "fiyat": 15.0,
+    "tutar": 155096.69,
+    "komisyon": 232.65,
+    "gerekce": "takip eden stop tetiklendi (fiyat 15.00 < stop 15.27; zirve 16.26)",
+    "puan": 64.5,
+    "tutma_gunu": 28,
+    "stop_cikisi": true,
+    "getiri_yuzde": 3.81
+  },
+  {
+    "tarih": "2026-12-18",
+    "sembol": "IHEVA",
+    "yon": "SAT",
+    "adet": 43043.6317,
+    "fiyat": 1.55,
+    "tutar": 66717.63,
+    "komisyon": 100.08,
+    "gerekce": "takip eden stop tetiklendi (fiyat 1.55 < stop 1.59; zirve 1.99)",
+    "puan": 46.9,
+    "tutma_gunu": 2,
+    "stop_cikisi": true,
+    "getiri_yuzde": -22.11
+  },
+  {
+    "tarih": "2026-12-18",
+    "sembol": "HRKET",
+    "yon": "AL",
+    "adet": 13891.2923,
+    "fiyat": 7.96,
+    "tutar": 110740.8,
+    "komisyon": 166.11,
+    "puan": 58.4,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.264, MA200 üstünde, Puan 58)"
+  },
+  {
+    "tarih": "2026-12-18",
+    "sembol": "FLAP",
+    "yon": "AL",
+    "adet": 40953.5876,
+    "fiyat": 2.7,
+    "tutar": 110740.8,
+    "komisyon": 166.11,
+    "puan": 60.0,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.196, MA200 üstünde, Puan 60)"
   }
 ]
