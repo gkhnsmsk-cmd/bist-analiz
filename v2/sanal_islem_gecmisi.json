@@ -678,5 +678,30 @@
     "komisyon": 292.45,
     "puan": 80.8,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.052, MA200 üstünde, Puan 81)"
+  },
+  {
+    "tarih": "2026-12-21",
+    "sembol": "ETILR",
+    "yon": "SAT",
+    "adet": 30157.1305,
+    "fiyat": 5.7,
+    "tutar": 171895.64,
+    "komisyon": 257.84,
+    "gerekce": "takip eden stop tetiklendi (fiyat 5.70 < stop 5.76; zirve 7.03)",
+    "puan": 70.4,
+    "tutma_gunu": 10,
+    "stop_cikisi": true,
+    "getiri_yuzde": -15.3
+  },
+  {
+    "tarih": "2026-12-21",
+    "sembol": "ENERY",
+    "yon": "AL",
+    "adet": 10839.9964,
+    "fiyat": 15.81,
+    "tutar": 171637.8,
+    "komisyon": 257.46,
+    "puan": 93.4,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.255, MA200 üstünde, Puan 93)"
   }
 ]

@@ -9,43 +9,43 @@
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 13307.5,
-      "en_yuksek": 13460.0
+      "son_fiyat": 13550.0,
+      "en_yuksek": 13550.0
     },
     {
       "sembol": "KRPLS",
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 11.449999809265137,
-      "en_yuksek": 11.56
-    },
-    {
-      "sembol": "ETILR",
-      "adet": 30157.13052560368,
-      "maliyet": 6.73,
-      "eklenme_tarihi": "2026-12-11T08:00:42.817944",
-      "son_fiyat": 6.329999923706055,
-      "en_yuksek": 7.03
+      "son_fiyat": 11.850000381469727,
+      "en_yuksek": 11.85
     },
     {
       "sembol": "OZYSR",
       "adet": 13662.773878301055,
       "maliyet": 14.74,
       "eklenme_tarihi": "2026-12-12T00:41:24.003748",
-      "son_fiyat": 15.020000457763672,
-      "en_yuksek": 15.15
+      "son_fiyat": 16.520000457763672,
+      "en_yuksek": 16.52
     },
     {
       "sembol": "BAHKM",
       "adet": 1081.5158914875424,
       "maliyet": 180.0,
       "eklenme_tarihi": "2026-12-16T03:03:58.693333",
-      "son_fiyat": 197.3000030517578,
+      "son_fiyat": 185.10000610351562,
       "en_yuksek": 197.3
+    },
+    {
+      "sembol": "ENERY",
+      "adet": 10839.996447131698,
+      "maliyet": 15.81,
+      "eklenme_tarihi": "2026-12-21T17:05:20.220714",
+      "son_fiyat": 15.81,
+      "en_yuksek": 15.81
     }
   ],
-  "son_rebalans_tarihi": "2026-12-18",
+  "son_rebalans_tarihi": "2026-12-21",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
@@ -116,6 +116,10 @@
     "METRO": {
       "tarih": "2026-11-30",
       "puan": 79.5
+    },
+    "ETILR": {
+      "tarih": "2026-12-21",
+      "puan": 70.4
     }
   }
 }
