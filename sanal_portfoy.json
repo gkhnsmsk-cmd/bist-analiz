@@ -5,19 +5,11 @@
   "nakit": 0.0,
   "pozisyonlar": [
     {
-      "sembol": "OZYSR",
-      "adet": 10779.928499100675,
-      "maliyet": 13.86,
-      "eklenme_tarihi": "2026-11-20T16:18:36.046727",
-      "son_fiyat": 16.520000457763672,
-      "en_yuksek": 16.52
-    },
-    {
       "sembol": "RNPOL",
       "adet": 38927.62677053073,
       "maliyet": 2.36,
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
-      "son_fiyat": 2.309999942779541,
+      "son_fiyat": 2.4000000953674316,
       "en_yuksek": 2.46
     },
     {
@@ -25,7 +17,7 @@
       "adet": 13891.292263182468,
       "maliyet": 7.96,
       "eklenme_tarihi": "2026-12-18T16:47:01.449602",
-      "son_fiyat": 8.199999809265137,
+      "son_fiyat": 7.960000038146973,
       "en_yuksek": 8.2
     },
     {
@@ -33,7 +25,7 @@
       "adet": 40953.58756108609,
       "maliyet": 2.7,
       "eklenme_tarihi": "2026-12-18T16:47:01.449616",
-      "son_fiyat": 2.799999952316284,
+      "son_fiyat": 2.700000047683716,
       "en_yuksek": 2.8
     },
     {
@@ -41,8 +33,16 @@
       "adet": 21400.39542497685,
       "maliyet": 3.58,
       "eklenme_tarihi": "2026-12-21T17:05:51.671697",
-      "son_fiyat": 3.5799999237060547,
+      "son_fiyat": 3.5399999618530273,
       "en_yuksek": 3.58
+    },
+    {
+      "sembol": "ETILR",
+      "adet": 25502.234879305888,
+      "maliyet": 6.33,
+      "eklenme_tarihi": "2026-12-21T22:56:35.914510",
+      "son_fiyat": 6.33,
+      "en_yuksek": 6.33
     }
   ],
   "son_rebalans_tarihi": "2026-12-21",
@@ -160,6 +160,10 @@
     "IHEVA": {
       "tarih": "2026-12-18",
       "puan": 46.9
+    },
+    "OZYSR": {
+      "tarih": "2026-12-21",
+      "puan": 73.5
     }
   }
 }

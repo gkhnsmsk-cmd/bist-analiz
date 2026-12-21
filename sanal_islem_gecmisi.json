@@ -1409,5 +1409,30 @@
     "komisyon": 115.09,
     "puan": 71.7,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.160, MA200 üstünde, Puan 72)"
+  },
+  {
+    "tarih": "2026-12-21",
+    "sembol": "OZYSR",
+    "yon": "SAT",
+    "adet": 10779.9285,
+    "fiyat": 15.02,
+    "tutar": 161914.53,
+    "komisyon": 242.87,
+    "gerekce": "takip eden stop tetiklendi (fiyat 15.02 < stop 15.34; zirve 16.52)",
+    "puan": 73.5,
+    "tutma_gunu": 31,
+    "stop_cikisi": true,
+    "getiri_yuzde": 8.37
+  },
+  {
+    "tarih": "2026-12-21",
+    "sembol": "ETILR",
+    "yon": "AL",
+    "adet": 25502.2349,
+    "fiyat": 6.33,
+    "tutar": 161671.65,
+    "komisyon": 242.51,
+    "puan": 55.1,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.190, MA200 üstünde, Puan 55)"
   }
 ]
