@@ -1385,5 +1385,29 @@
     "komisyon": 166.11,
     "puan": 60.0,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.196, MA200 üstünde, Puan 60)"
+  },
+  {
+    "tarih": "2026-12-21",
+    "sembol": "CELHA",
+    "yon": "SAT",
+    "adet": 2483.6385,
+    "fiyat": 30.94,
+    "tutar": 76843.77,
+    "komisyon": 115.27,
+    "puan": 58.0,
+    "tutma_gunu": 31,
+    "gerekce": "takas: KRGYO birikim skoru +0.160, bu pozisyonunki -0.054 (marj: 0.10)",
+    "getiri_yuzde": -7.03
+  },
+  {
+    "tarih": "2026-12-21",
+    "sembol": "KRGYO",
+    "yon": "AL",
+    "adet": 21400.3954,
+    "fiyat": 3.58,
+    "tutar": 76728.51,
+    "komisyon": 115.09,
+    "puan": 71.7,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.160, MA200 üstünde, Puan 72)"
   }
 ]
