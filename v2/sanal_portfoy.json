@@ -2,14 +2,14 @@
   "baslangic_butce": 1000000.0,
   "baslangic_tarihi": "2026-09-11",
   "hedef_aylik_yuzde": 10.0,
-  "nakit": 0.0,
+  "nakit": 204907.04135660373,
   "pozisyonlar": [
     {
       "sembol": "DOCO",
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 13550.0,
+      "son_fiyat": 13307.5,
       "en_yuksek": 13550.0
     },
     {
@@ -17,23 +17,15 @@
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 11.850000381469727,
+      "son_fiyat": 11.449999809265137,
       "en_yuksek": 11.85
-    },
-    {
-      "sembol": "OZYSR",
-      "adet": 13662.773878301055,
-      "maliyet": 14.74,
-      "eklenme_tarihi": "2026-12-12T00:41:24.003748",
-      "son_fiyat": 16.520000457763672,
-      "en_yuksek": 16.52
     },
     {
       "sembol": "BAHKM",
       "adet": 1081.5158914875424,
       "maliyet": 180.0,
       "eklenme_tarihi": "2026-12-16T03:03:58.693333",
-      "son_fiyat": 185.10000610351562,
+      "son_fiyat": 197.3000030517578,
       "en_yuksek": 197.3
     },
     {
@@ -41,7 +33,7 @@
       "adet": 10839.996447131698,
       "maliyet": 15.81,
       "eklenme_tarihi": "2026-12-21T17:05:20.220714",
-      "son_fiyat": 15.8100004196167,
+      "son_fiyat": 15.0,
       "en_yuksek": 15.81
     }
   ],
@@ -120,6 +112,10 @@
     "ETILR": {
       "tarih": "2026-12-21",
       "puan": 70.4
+    },
+    "OZYSR": {
+      "tarih": "2026-12-21",
+      "puan": 89.5
     }
   }
 }

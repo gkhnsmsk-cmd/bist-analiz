@@ -703,5 +703,19 @@
     "komisyon": 257.46,
     "puan": 93.4,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.255, MA200 üstünde, Puan 93)"
+  },
+  {
+    "tarih": "2026-12-21",
+    "sembol": "OZYSR",
+    "yon": "SAT",
+    "adet": 13662.7739,
+    "fiyat": 15.02,
+    "tutar": 205214.86,
+    "komisyon": 307.82,
+    "gerekce": "takip eden stop tetiklendi (fiyat 15.02 < stop 15.34; zirve 16.52)",
+    "puan": 89.5,
+    "tutma_gunu": 9,
+    "stop_cikisi": true,
+    "getiri_yuzde": 1.9
   }
 ]
