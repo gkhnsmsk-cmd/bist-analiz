@@ -273104,5 +273104,64 @@
       "piyasa_rejim_durumu": "RİSK KAPALI — Savunma modu"
     },
     "kayit_zamani": "2026-12-22T15:08:19"
+  },
+  {
+    "tarih": "2026-12-22",
+    "kaynak": "One Cikan Hisseler",
+    "sembol": "ALCAR",
+    "sinyal": "🟠 ZAYIF / BEKLE",
+    "puan": 49.5,
+    "kayit_anindaki_fiyat": 669.0,
+    "ek": {
+      "kisa": 64,
+      "orta": 65,
+      "uzun": 35,
+      "takas": 57,
+      "snapshot_durumu": "tam",
+      "rsi14": 61.7,
+      "macd_hist": 6.886,
+      "ma20_uzaklik_yuzde": 8.77,
+      "ma50_uzaklik_yuzde": 13.28,
+      "ma200_uzaklik_yuzde": -4.69,
+      "zirve52_uzaklik_yuzde": -31.91,
+      "onceki_1ay_getiri": 16.45,
+      "onceki_3ay_getiri": 1.98,
+      "trend_yonu": "yatay",
+      "hacim_orani_5g_60g": 0.62,
+      "atr_yuzde": 4.43,
+      "yillik_volatilite": 44.3,
+      "piyasa_rejim_puani": 24.0,
+      "piyasa_rejim_durumu": "RİSK KAPALI — Savunma modu"
+    },
+    "kayit_zamani": "2026-12-22T17:56:44"
+  },
+  {
+    "tarih": "2026-12-22",
+    "kaynak": "Vade: Kisa (~2 hafta)",
+    "sembol": "KZGYO",
+    "sinyal": "🟢 AL",
+    "puan": 62,
+    "kayit_anindaki_fiyat": 15.74,
+    "ek": {
+      "genel_puan": 42.7,
+      "bir_ay": -1.5,
+      "uc_ay": -13.7,
+      "snapshot_durumu": "tam",
+      "rsi14": 48.8,
+      "macd_hist": 0.065,
+      "ma20_uzaklik_yuzde": 1.55,
+      "ma50_uzaklik_yuzde": -2.03,
+      "ma200_uzaklik_yuzde": -23.03,
+      "zirve52_uzaklik_yuzde": -48.96,
+      "onceki_1ay_getiri": -1.5,
+      "onceki_3ay_getiri": -1.63,
+      "trend_yonu": "dusus",
+      "hacim_orani_5g_60g": 0.41,
+      "atr_yuzde": 4.78,
+      "yillik_volatilite": 50.9,
+      "piyasa_rejim_puani": 24.0,
+      "piyasa_rejim_durumu": "RİSK KAPALI — Savunma modu"
+    },
+    "kayit_zamani": "2026-12-22T17:56:44"
   }
 ]
