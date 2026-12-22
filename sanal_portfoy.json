@@ -9,7 +9,7 @@
       "adet": 38927.62677053073,
       "maliyet": 2.36,
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
-      "son_fiyat": 2.4000000953674316,
+      "son_fiyat": 2.25,
       "en_yuksek": 2.46
     },
     {
@@ -17,7 +17,7 @@
       "adet": 13891.292263182468,
       "maliyet": 7.96,
       "eklenme_tarihi": "2026-12-18T16:47:01.449602",
-      "son_fiyat": 7.960000038146973,
+      "son_fiyat": 7.820000171661377,
       "en_yuksek": 8.2
     },
     {
@@ -25,27 +25,27 @@
       "adet": 40953.58756108609,
       "maliyet": 2.7,
       "eklenme_tarihi": "2026-12-18T16:47:01.449616",
-      "son_fiyat": 2.700000047683716,
-      "en_yuksek": 2.8
+      "son_fiyat": 2.9800000190734863,
+      "en_yuksek": 2.98
     },
     {
       "sembol": "KRGYO",
       "adet": 21400.39542497685,
       "maliyet": 3.58,
       "eklenme_tarihi": "2026-12-21T17:05:51.671697",
-      "son_fiyat": 3.5399999618530273,
+      "son_fiyat": 3.4700000286102295,
       "en_yuksek": 3.58
     },
     {
-      "sembol": "ETILR",
-      "adet": 25502.234879305888,
-      "maliyet": 6.33,
-      "eklenme_tarihi": "2026-12-21T22:56:35.914510",
-      "son_fiyat": 6.33,
-      "en_yuksek": 6.33
+      "sembol": "ENERY",
+      "adet": 9562.101842395088,
+      "maliyet": 16.22,
+      "eklenme_tarihi": "2026-12-22T15:11:13.232906",
+      "son_fiyat": 16.22,
+      "en_yuksek": 16.22
     }
   ],
-  "son_rebalans_tarihi": "2026-12-21",
+  "son_rebalans_tarihi": "2026-12-22",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {

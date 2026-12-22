@@ -1434,5 +1434,29 @@
     "komisyon": 242.51,
     "puan": 55.1,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.190, MA200 üstünde, Puan 55)"
+  },
+  {
+    "tarih": "2026-12-22",
+    "sembol": "ETILR",
+    "yon": "SAT",
+    "adet": 25502.2349,
+    "fiyat": 6.1,
+    "tutar": 155563.63,
+    "komisyon": 233.35,
+    "puan": 49.8,
+    "tutma_gunu": 1,
+    "gerekce": "takas: ENERY birikim skoru +0.283, bu pozisyonunki +0.163 (marj: 0.10)",
+    "getiri_yuzde": -3.63
+  },
+  {
+    "tarih": "2026-12-22",
+    "sembol": "ENERY",
+    "yon": "AL",
+    "adet": 9562.1018,
+    "fiyat": 16.22,
+    "tutar": 155330.29,
+    "komisyon": 233.0,
+    "puan": 77.5,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.283, MA200 üstünde, Puan 78)"
   }
 ]
