@@ -717,5 +717,16 @@
     "tutma_gunu": 9,
     "stop_cikisi": true,
     "getiri_yuzde": 1.9
+  },
+  {
+    "tarih": "2026-12-22",
+    "sembol": "OZYSR",
+    "yon": "AL",
+    "adet": 11409.9516,
+    "fiyat": 17.32,
+    "tutar": 197917.24,
+    "komisyon": 296.88,
+    "puan": 97.5,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.452, MA200 üstünde, Puan 98)"
   }
 ]
