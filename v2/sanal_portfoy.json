@@ -9,7 +9,7 @@
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 13450.0,
+      "son_fiyat": 13410.0,
       "en_yuksek": 13550.0
     },
     {
@@ -17,15 +17,15 @@
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 12.0,
-      "en_yuksek": 12.0
+      "son_fiyat": 12.050000190734863,
+      "en_yuksek": 12.05
     },
     {
       "sembol": "BAHKM",
       "adet": 1081.5158914875424,
       "maliyet": 180.0,
       "eklenme_tarihi": "2026-12-16T03:03:58.693333",
-      "son_fiyat": 195.89999389648438,
+      "son_fiyat": 195.1999969482422,
       "en_yuksek": 197.3
     },
     {
@@ -33,15 +33,15 @@
       "adet": 10839.996447131698,
       "maliyet": 15.81,
       "eklenme_tarihi": "2026-12-21T17:05:20.220714",
-      "son_fiyat": 16.469999313354492,
-      "en_yuksek": 16.47
+      "son_fiyat": 16.5,
+      "en_yuksek": 16.5
     },
     {
       "sembol": "OZYSR",
       "adet": 11409.951612299717,
       "maliyet": 17.32,
       "eklenme_tarihi": "2026-12-22T15:13:07.329355",
-      "son_fiyat": 16.229999542236328,
+      "son_fiyat": 16.399999618530273,
       "en_yuksek": 17.5
     }
   ],
