@@ -9,23 +9,15 @@
       "adet": 38927.62677053073,
       "maliyet": 2.36,
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
-      "son_fiyat": 2.309999942779541,
+      "son_fiyat": 2.200000047683716,
       "en_yuksek": 2.46
-    },
-    {
-      "sembol": "HRKET",
-      "adet": 13891.292263182468,
-      "maliyet": 7.96,
-      "eklenme_tarihi": "2026-12-18T16:47:01.449602",
-      "son_fiyat": 8.199999809265137,
-      "en_yuksek": 8.2
     },
     {
       "sembol": "FLAP",
       "adet": 40953.58756108609,
       "maliyet": 2.7,
       "eklenme_tarihi": "2026-12-18T16:47:01.449616",
-      "son_fiyat": 2.799999952316284,
+      "son_fiyat": 2.759999990463257,
       "en_yuksek": 2.98
     },
     {
@@ -33,7 +25,7 @@
       "adet": 21400.39542497685,
       "maliyet": 3.58,
       "eklenme_tarihi": "2026-12-21T17:05:51.671697",
-      "son_fiyat": 3.5799999237060547,
+      "son_fiyat": 3.549999952316284,
       "en_yuksek": 3.58
     },
     {
@@ -41,11 +33,19 @@
       "adet": 9562.101842395088,
       "maliyet": 16.22,
       "eklenme_tarihi": "2026-12-22T15:11:13.232906",
-      "son_fiyat": 15.8100004196167,
-      "en_yuksek": 16.22
+      "son_fiyat": 16.469999313354492,
+      "en_yuksek": 16.47
+    },
+    {
+      "sembol": "RTALB",
+      "adet": 31040.80205432115,
+      "maliyet": 3.15,
+      "eklenme_tarihi": "2026-12-23T15:04:16.590921",
+      "son_fiyat": 3.15,
+      "en_yuksek": 3.15
     }
   ],
-  "son_rebalans_tarihi": "2026-12-22",
+  "son_rebalans_tarihi": "2026-12-23",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {

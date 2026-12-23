@@ -1458,5 +1458,29 @@
     "komisyon": 233.0,
     "puan": 77.5,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.283, MA200 üstünde, Puan 78)"
+  },
+  {
+    "tarih": "2026-12-23",
+    "sembol": "HRKET",
+    "yon": "SAT",
+    "adet": 13891.2923,
+    "fiyat": 7.06,
+    "tutar": 98072.52,
+    "komisyon": 147.11,
+    "puan": 50.2,
+    "tutma_gunu": 5,
+    "gerekce": "takas: RTALB birikim skoru +0.317, bu pozisyonunki +0.119 (marj: 0.10)",
+    "getiri_yuzde": -11.31
+  },
+  {
+    "tarih": "2026-12-23",
+    "sembol": "RTALB",
+    "yon": "AL",
+    "adet": 31040.8021,
+    "fiyat": 3.15,
+    "tutar": 97925.41,
+    "komisyon": 146.89,
+    "puan": 73.8,
+    "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.317, MA200 üstünde, Puan 74)"
   }
 ]
