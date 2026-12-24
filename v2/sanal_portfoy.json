@@ -9,7 +9,7 @@
       "adet": 4.614565860846116,
       "maliyet": 11200.0,
       "eklenme_tarihi": "2026-10-20T15:40:22.401187",
-      "son_fiyat": 13275.0,
+      "son_fiyat": 13215.0,
       "en_yuksek": 13550.0
     },
     {
@@ -17,35 +17,35 @@
       "adet": 1500.4958481281853,
       "maliyet": 10.83,
       "eklenme_tarihi": "2026-11-19T22:57:10.975874",
-      "son_fiyat": 11.640000343322754,
-      "en_yuksek": 12.05
+      "son_fiyat": 12.260000228881836,
+      "en_yuksek": 12.26
     },
     {
       "sembol": "BAHKM",
       "adet": 1081.5158914875424,
       "maliyet": 180.0,
       "eklenme_tarihi": "2026-12-16T03:03:58.693333",
-      "son_fiyat": 187.0,
-      "en_yuksek": 197.3
+      "son_fiyat": 206.8000030517578,
+      "en_yuksek": 206.8
     },
     {
       "sembol": "ENERY",
       "adet": 10839.996447131698,
       "maliyet": 15.81,
       "eklenme_tarihi": "2026-12-21T17:05:20.220714",
-      "son_fiyat": 16.200000762939453,
-      "en_yuksek": 16.5
+      "son_fiyat": 16.739999771118164,
+      "en_yuksek": 16.74
     },
     {
       "sembol": "OZYSR",
       "adet": 11409.951612299717,
       "maliyet": 17.32,
       "eklenme_tarihi": "2026-12-22T15:13:07.329355",
-      "son_fiyat": 17.5,
+      "son_fiyat": 16.049999237060547,
       "en_yuksek": 17.5
     }
   ],
-  "son_rebalans_tarihi": "2026-12-23",
+  "son_rebalans_tarihi": "2026-12-24",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
