@@ -281841,5 +281841,64 @@
       "piyasa_rejim_durumu": "RİSK KAPALI — Savunma modu"
     },
     "kayit_zamani": "2026-12-25T14:56:19"
+  },
+  {
+    "tarih": "2026-12-25",
+    "kaynak": "One Cikan Hisseler",
+    "sembol": "DZGYO",
+    "sinyal": "🟡 İZLE / TUT",
+    "puan": 58.8,
+    "kayit_anindaki_fiyat": 7.62,
+    "ek": {
+      "kisa": 68,
+      "orta": 72,
+      "uzun": 55,
+      "takas": 66,
+      "snapshot_durumu": "tam",
+      "rsi14": 57.0,
+      "macd_hist": 0.004,
+      "ma20_uzaklik_yuzde": 5.05,
+      "ma50_uzaklik_yuzde": 8.45,
+      "ma200_uzaklik_yuzde": 1.18,
+      "zirve52_uzaklik_yuzde": -24.7,
+      "onceki_1ay_getiri": 11.89,
+      "onceki_3ay_getiri": 16.87,
+      "trend_yonu": "yukselis",
+      "hacim_orani_5g_60g": 1.2,
+      "atr_yuzde": 5.04,
+      "yillik_volatilite": 45.7,
+      "piyasa_rejim_puani": 24.0,
+      "piyasa_rejim_durumu": "RİSK KAPALI — Savunma modu"
+    },
+    "kayit_zamani": "2026-12-25T17:38:00"
+  },
+  {
+    "tarih": "2026-12-25",
+    "kaynak": "Vade: Kisa (~2 hafta)",
+    "sembol": "DZGYO",
+    "sinyal": "🟢 AL",
+    "puan": 68,
+    "kayit_anindaki_fiyat": 7.62,
+    "ek": {
+      "genel_puan": 58.8,
+      "bir_ay": 11.9,
+      "uc_ay": 13.7,
+      "snapshot_durumu": "tam",
+      "rsi14": 57.0,
+      "macd_hist": 0.004,
+      "ma20_uzaklik_yuzde": 5.05,
+      "ma50_uzaklik_yuzde": 8.45,
+      "ma200_uzaklik_yuzde": 1.18,
+      "zirve52_uzaklik_yuzde": -24.7,
+      "onceki_1ay_getiri": 11.89,
+      "onceki_3ay_getiri": 16.87,
+      "trend_yonu": "yukselis",
+      "hacim_orani_5g_60g": 1.2,
+      "atr_yuzde": 5.04,
+      "yillik_volatilite": 45.7,
+      "piyasa_rejim_puani": 24.0,
+      "piyasa_rejim_durumu": "RİSK KAPALI — Savunma modu"
+    },
+    "kayit_zamani": "2026-12-25T17:38:00"
   }
 ]
