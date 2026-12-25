@@ -9,7 +9,7 @@
       "adet": 38927.62677053073,
       "maliyet": 2.36,
       "eklenme_tarihi": "2026-12-03T13:17:36.432699",
-      "son_fiyat": 2.140000104904175,
+      "son_fiyat": 2.450000047683716,
       "en_yuksek": 2.46
     },
     {
@@ -17,7 +17,7 @@
       "adet": 40953.58756108609,
       "maliyet": 2.7,
       "eklenme_tarihi": "2026-12-18T16:47:01.449616",
-      "son_fiyat": 2.700000047683716,
+      "son_fiyat": 2.799999952316284,
       "en_yuksek": 2.98
     },
     {
@@ -25,7 +25,7 @@
       "adet": 21400.39542497685,
       "maliyet": 3.58,
       "eklenme_tarihi": "2026-12-21T17:05:51.671697",
-      "son_fiyat": 3.5299999713897705,
+      "son_fiyat": 3.680000066757202,
       "en_yuksek": 3.75
     },
     {
@@ -33,19 +33,19 @@
       "adet": 9562.101842395088,
       "maliyet": 16.22,
       "eklenme_tarihi": "2026-12-22T15:11:13.232906",
-      "son_fiyat": 16.5,
-      "en_yuksek": 16.73
+      "son_fiyat": 16.969999313354492,
+      "en_yuksek": 16.97
     },
     {
       "sembol": "RTALB",
       "adet": 31040.80205432115,
       "maliyet": 3.15,
       "eklenme_tarihi": "2026-12-23T15:04:16.590921",
-      "son_fiyat": 3.1500000953674316,
-      "en_yuksek": 3.46
+      "son_fiyat": 3.799999952316284,
+      "en_yuksek": 3.8
     }
   ],
-  "son_rebalans_tarihi": "2026-12-24",
+  "son_rebalans_tarihi": "2026-12-25",
   "aktif": true,
   "askida_satislar": [],
   "stop_cikislari": {
