@@ -728,5 +728,19 @@
     "komisyon": 296.88,
     "puan": 97.5,
     "gerekce": "birikim skoru en yüksek adaylardan (CMF +0.452, MA200 üstünde, Puan 98)"
+  },
+  {
+    "tarih": "2026-12-28",
+    "sembol": "BAHKM",
+    "yon": "SAT",
+    "adet": 1081.5159,
+    "fiyat": 166.1,
+    "tutar": 179639.79,
+    "komisyon": 269.46,
+    "gerekce": "motor puanı satım eşiğinin altına düştü (Puan: 40.4 < 45)",
+    "puan": 40.4,
+    "tutma_gunu": 12,
+    "stop_cikisi": false,
+    "getiri_yuzde": -7.72
   }
 ]
