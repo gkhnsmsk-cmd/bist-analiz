@@ -1,122 +1,124 @@
 {
- "guncelleme": "2026-12-26T13:09:51",
+ "guncelleme": "2027-01-02T13:34:12",
  "ufuk": 10,
  "hipotez": {
   "durum": "ölçüldü",
-  "toplam_olgun_karar": 9451,
-  "genel_basari_orani": 33.0,
+  "toplam_olgun_karar": 9782,
+  "genel_basari_orani": 34.0,
   "genel_basari_guven_araligi": [
-   32.1,
-   34.0
+   33.0,
+   34.9
   ],
-  "ortalama_getiri": -5.6,
+  "ortalama_getiri": -5.35,
   "yeterli_veri_mi": true,
   "bulgular": [
    {
     "kategori": "HIGH_VOLATILITY_ENTRY",
     "aciklama": "Aşırı oynak hissede pozisyon açıldı (yıllık volatilite %80+)",
-    "ornek_sayisi": 47,
-    "basari_orani": 8.5,
+    "ornek_sayisi": 53,
+    "basari_orani": 9.4,
     "guven_araligi": [
-     3.4,
-     19.9
+     4.1,
+     20.3
     ],
-    "ortalama_getiri": -30.89,
-    "kontrol_grubu_basari": 30.9,
-    "fark_puan": -22.4,
-    "aday_oneri": "'Aşırı oynak hissede pozisyon açıldı (yıllık volatilite %80+)' koşulunu taşıyan kararlar, taşımayanlara göre %22 daha düşük başarı gösteriyor. Bu koşula PUAN CEZASI eklemeyi backtest'te denemeye değer.",
+    "ortalama_getiri": -28.2,
+    "kontrol_grubu_basari": 32.1,
+    "fark_puan": -22.6,
+    "aday_oneri": "'Aşırı oynak hissede pozisyon açıldı (yıllık volatilite %80+)' koşulunu taşıyan kararlar, taşımayanlara göre %23 daha düşük başarı gösteriyor. Bu koşula PUAN CEZASI eklemeyi backtest'te denemeye değer.",
     "oncelik": "yüksek"
    },
    {
     "kategori": "OVERBOUGHT_ENTRY",
     "aciklama": "RSI aşırı alım bölgesindeyken (75+) alındı",
-    "ornek_sayisi": 647,
-    "basari_orani": 21.9,
+    "ornek_sayisi": 654,
+    "basari_orani": 22.6,
     "guven_araligi": [
-     18.9,
-     25.3
+     19.6,
+     26.0
     ],
-    "ortalama_getiri": -16.28,
-    "kontrol_grubu_basari": 31.5,
-    "fark_puan": -9.6
+    "ortalama_getiri": -15.75,
+    "kontrol_grubu_basari": 32.7,
+    "fark_puan": -10.1,
+    "aday_oneri": "'RSI aşırı alım bölgesindeyken (75+) alındı' koşulunu taşıyan kararlar, taşımayanlara göre %10 daha düşük başarı gösteriyor. Bu koşula PUAN CEZASI eklemeyi backtest'te denemeye değer.",
+    "oncelik": "orta"
    },
    {
     "kategori": "OVEREXTENDED_ENTRY",
     "aciklama": "Fiyat 50 günlük ortalamadan çok uzaktayken alındı (şişmiş giriş)",
-    "ornek_sayisi": 1907,
+    "ornek_sayisi": 1952,
     "basari_orani": 26.2,
     "guven_araligi": [
-     24.2,
+     24.3,
      28.2
     ],
-    "ortalama_getiri": -12.11,
-    "kontrol_grubu_basari": 32.2,
-    "fark_puan": -6.0
+    "ortalama_getiri": -11.86,
+    "kontrol_grubu_basari": 33.7,
+    "fark_puan": -7.5
    },
    {
     "kategori": "MOMENTUM_CHASE",
     "aciklama": "Zaten çok yükselmiş hisse kovalandı (son 1 ayda %25+)",
-    "ornek_sayisi": 1911,
+    "ornek_sayisi": 1930,
     "basari_orani": 27.6,
     "guven_araligi": [
-     25.6,
-     29.6
+     25.7,
+     29.7
     ],
-    "ortalama_getiri": -12.18,
-    "kontrol_grubu_basari": 31.7,
-    "fark_puan": -4.2
+    "ortalama_getiri": -12.0,
+    "kontrol_grubu_basari": 33.2,
+    "fark_puan": -5.6
    },
    {
     "kategori": "REGIME_MISMATCH",
     "aciklama": "Piyasa rejimi olumsuzken (50 altı) pozisyon açıldı",
-    "ornek_sayisi": 5371,
-    "basari_orani": 32.5,
+    "ornek_sayisi": 5720,
+    "basari_orani": 34.1,
     "guven_araligi": [
-     31.2,
-     33.8
+     32.9,
+     35.3
     ],
-    "ortalama_getiri": -4.81,
+    "ortalama_getiri": -4.42,
     "kontrol_grubu_basari": 27.4,
-    "fark_puan": 5.1
+    "fark_puan": 6.6
    },
    {
     "kategori": "FALSE_BREAKOUT",
     "aciklama": "52 haftalık zirveye yapışıkken alındı, kırılım tutmadı",
-    "ornek_sayisi": 643,
-    "basari_orani": 36.5,
+    "ornek_sayisi": 661,
+    "basari_orani": 38.3,
     "guven_araligi": [
-     32.9,
-     40.3
+     34.6,
+     42.0
     ],
-    "ortalama_getiri": -4.81,
-    "kontrol_grubu_basari": 30.3,
-    "fark_puan": 6.3
+    "ortalama_getiri": -4.56,
+    "kontrol_grubu_basari": 31.4,
+    "fark_puan": 6.9
    },
    {
     "kategori": "FALLING_KNIFE",
     "aciklama": "Düşüş trendindeyken alındı (düşen bıçak)",
-    "ornek_sayisi": 94,
-    "basari_orani": 42.6,
+    "ornek_sayisi": 92,
+    "basari_orani": 43.5,
     "guven_araligi": [
-     33.0,
-     52.6
+     33.8,
+     53.7
     ],
-    "ortalama_getiri": -1.68,
-    "kontrol_grubu_basari": 30.6,
-    "fark_puan": 11.9
+    "ortalama_getiri": -1.54,
+    "kontrol_grubu_basari": 31.8,
+    "fark_puan": 11.7
    }
   ],
   "uyarilar": [
    "Bu rapor bir ÖNERİ listesidir. Hiçbir kural otomatik değiştirilmedi. Bir öneriyi uygulamadan önce backtest'te önce/sonra karşılaştırması yapılmalıdır."
   ],
   "basarisiz_kararlarda_hata_sayimi": {
-   "REGIME_MISMATCH": 3626,
-   "OVEREXTENDED_ENTRY": 1408,
-   "MOMENTUM_CHASE": 1384,
-   "OVERBOUGHT_ENTRY": 505,
+   "REGIME_MISMATCH": 3771,
+   "OVEREXTENDED_ENTRY": 1441,
+   "MOMENTUM_CHASE": 1397,
+   "OVERBOUGHT_ENTRY": 506,
    "FALSE_BREAKOUT": 408,
-   "FALLING_KNIFE": 54,
-   "HIGH_VOLATILITY_ENTRY": 43
+   "FALLING_KNIFE": 52,
+   "HIGH_VOLATILITY_ENTRY": 48
   }
  }
 }
